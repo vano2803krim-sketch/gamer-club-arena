@@ -372,33 +372,16 @@ button:disabled{opacity:.4}
  }
 
  function showPage(page){
+ function showPage(page){
   const arena=page==="arena";
   $("arenaPage").classList.toggle("active",arena);
   $("farmPage").classList.toggle("active",!arena);
   $("arenaTab").classList.toggle("active",arena);
   $("farmTab").classList.toggle("active",!arena);
- }
+}
 
- $("arenaTab").onclick=()=>showPage("arena");
- $("farmTab").onclick=()=>showPage("farm");
+$("arenaTab").onclick=()=>showPage("arena");
+$("farmTab").onclick=()=>showPage("farm");
 
- $("attack").onclick=()=>arenaAction("attack");
- $("heavy").onclick=()=>arenaAction("heavy");
- $("heal").onclick=()=>arenaAction("heal");
- $("new").onclick=newBattle;
-
- $("plant").onclick=()=>farmAction("plant");
- $("harvest").onclick=()=>farmAction("harvest");
- $("buyChicken").onclick=()=>farmAction("buy_chicken");
- $("collectEggs").onclick=()=>farmAction("collect_eggs");
-
- load();
- setInterval(()=>{
-  if(currentState?.farm?.crop){
-   load();
-  }
- },10000);
-})();
-</script>
-</body>
-</html>
+const initialTab = new URLSearchParams(window.location.search).get("tab");
+showPage(initialTab === "farm" ? "farm" : "arena");
