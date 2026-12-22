@@ -3,7 +3,7 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#171329">
 <title>GAMER CLUB 2.0</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -41,24 +41,46 @@ h1{text-align:center;font-size:20px;margin:7px}
 .action{min-height:43px;padding:8px 4px;background:linear-gradient(#ffe18a,#d69a43);color:#392344;border:2px solid #ffe9a1;font-size:10px}
 .secondary{background:linear-gradient(#69547d,#453452);border-color:#a68cb7;color:white}
 .message{background:#211a32;border:2px solid #79618a;padding:10px;text-align:center;font-size:10px;margin-top:9px;min-height:36px}
+.footer{text-align:center;color:#82748f;font-size:9px;margin:12px}
+
+/* ФЕРМА */
 #farmPage{margin:0}
 #farmPage .panel{padding:8px}
 #farmPage .panel h2{margin:0 0 5px}
 #gameWrap{position:relative;width:100%;height:min(68vh,620px);min-height:390px;background:#548a45;border:3px solid #b18b65;overflow:hidden;touch-action:none}
 #world{display:block;width:100%;height:100%;image-rendering:pixelated;touch-action:none}
-.hud{position:absolute;top:7px;left:7px;right:7px;display:flex;justify-content:space-between;pointer-events:none}
-.hud span{background:#211a32dd;border:1px solid #e0c47e;padding:5px 7px;font-size:9px;color:#fff1c9}
-#joystick{position:absolute;left:15px;bottom:15px;width:112px;height:112px;border-radius:50%;background:#17132988;border:3px solid #fff0b277;touch-action:none}
+.hud{position:absolute;top:calc(7px + env(safe-area-inset-top));left:7px;right:7px;display:flex;justify-content:space-between;pointer-events:none;z-index:2}
+.hud span{background:#211a32eF;border:1px solid #e0c47e;padding:6px 8px;font-size:10px;color:#fff1c9}
+#joystick{position:absolute;left:17px;bottom:calc(18px + env(safe-area-inset-bottom));width:112px;height:112px;border-radius:50%;background:#17132999;border:3px solid #fff0b277;touch-action:none;z-index:3}
 #stick{position:absolute;left:31px;top:31px;width:44px;height:44px;border-radius:50%;background:#ffe18a;border:3px solid #fff5c9;box-shadow:0 3px #5b3e36}
-#interact{position:absolute;right:14px;bottom:26px;width:94px;height:64px;border-radius:14px;background:#f0c76a;border:3px solid #fff0b2;color:#392344;font-size:11px;box-shadow:0 4px #60452e}
-#interact:disabled{opacity:.5}
-#buildToggle{position:absolute;right:14px;bottom:100px;width:94px;height:40px;border-radius:10px;background:#51416a;border:2px solid #c3a3d6;color:white;font-size:10px}
-#buildMenu{position:absolute;right:10px;bottom:148px;width:155px;background:#211a32ee;border:2px solid #d6b56e;padding:6px;display:none;max-height:45%;overflow:auto}
+#interact{position:absolute;right:15px;bottom:calc(25px + env(safe-area-inset-bottom));min-width:104px;height:66px;padding:5px 9px;border-radius:14px;background:#f0c76a;border:3px solid #fff0b2;color:#392344;font-size:11px;box-shadow:0 4px #60452e;z-index:3}
+#interact:disabled{opacity:.48}
+#buildToggle{position:absolute;right:15px;bottom:calc(103px + env(safe-area-inset-bottom));width:104px;height:43px;border-radius:10px;background:#51416a;border:2px solid #c3a3d6;color:white;font-size:10px;z-index:3}
+#buildMenu{position:absolute;right:12px;bottom:calc(153px + env(safe-area-inset-bottom));width:170px;background:#211a32f5;border:2px solid #d6b56e;border-radius:10px;padding:7px;display:none;max-height:45%;overflow:auto;z-index:4}
 #buildMenu.open{display:block}
-.buildChoice{display:block;width:100%;padding:8px;margin:3px 0;background:#51416a;color:white;border:1px solid #a68cb7;font-size:9px}
+.buildChoice{display:block;width:100%;padding:10px;margin:3px 0;background:#51416a;color:white;border:1px solid #a68cb7;font-size:10px}
 .buildChoice:disabled{opacity:.4}
-#farmMessage{margin-top:8px}
-.footer{text-align:center;color:#82748f;font-size:9px;margin:12px}
+#farmMessage{position:absolute;left:50%;top:55px;transform:translateX(-50%);width:max-content;max-width:85%;background:#211a32ed;border:1px solid #e0c47e;border-radius:8px;padding:9px 12px;font-size:10px;text-align:center;z-index:5;pointer-events:none}
+#farmMessage:empty{display:none}
+
+/* ПОЛНОЭКРАННЫЙ РЕЖИМ ФЕРМЫ */
+body.farm-full{padding:0;overflow:hidden}
+body.farm-full main{width:100%;max-width:none;margin:0}
+body.farm-full .brand,
+body.farm-full h1,
+body.farm-full .subtitle,
+body.farm-full .stats,
+body.farm-full .tabs,
+body.farm-full .footer,
+body.farm-full #arenaPage{display:none!important}
+body.farm-full #farmPage{display:block!important;position:fixed;inset:0;width:100%;height:100%;height:100dvh;margin:0;z-index:10}
+body.farm-full #farmPage .panel{position:absolute;inset:0;margin:0;padding:0;border:0;border-radius:0;background:#548a45}
+body.farm-full #farmPage .panel h2{display:none}
+body.farm-full #gameWrap{position:absolute;inset:0;width:100%;height:100%;height:100dvh;min-height:0;border:0}
+body.farm-full #world{width:100%;height:100%}
+body.farm-full #farmMessage{top:calc(52px + env(safe-area-inset-top))}
+#exitFarm{display:none;position:absolute;z-index:6;top:calc(9px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#211a32eF;color:#fff1c9;border:1px solid #e0c47e;border-radius:8px;padding:7px 11px;font: bold 10px monospace}
+body.farm-full #exitFarm{display:block}
 </style>
 </head>
 <body>
@@ -130,28 +152,29 @@ h1{text-align:center;font-size:20px;margin:7px}
 <span id="farmLevel">ФЕРМА • LV.1</span>
 <span id="farmResources">🐔 0 • 🥚 0</span>
 </div>
+<button id="exitFarm">✕ ВИЙТИ З ФЕРМИ</button>
 <div id="joystick"><div id="stick"></div></div>
 <button id="buildToggle">🏗 БУДУВАТИ</button>
 <div id="buildMenu">
-<button class="buildChoice" data-building="barn">🏚 АМБАР · 100</button>
+<button class="buildChoice" data-building="barn">🏚 САРАЙ · 100</button>
 <button class="buildChoice" data-building="coop">🐔 КУРЯТНИК · 75</button>
 <button class="buildChoice" data-building="garden">🌳 САД · 80</button>
 <button class="buildChoice" data-building="mill">🌾 МЛИН · 150</button>
-<button class="buildChoice" data-building="stable">🐄 ХЛІВ · 200</button>
+<button class="buildChoice" data-building="stable">🐄 КОНЮШНЯ · 200</button>
 </div>
 <button id="interact" disabled>ОБРАТИ ДІЮ</button>
+<div id="farmMessage"></div>
 </div>
-<div class="message" id="farmMessage">Досліджуй ферму!</div>
 </div>
 </section>
-
 <div class="footer">GAMER CLUB 2.0 • PIXEL RPG WORLD</div>
 </main>
 
 <script>
 (()=>{
 const tg=window.Telegram?.WebApp;
-tg?.ready();tg?.expand();
+tg?.ready();
+tg?.expand();
 
 const API="https://gamer-club-2027-v2.vano2803krim.workers.dev";
 const initData=tg?.initData||"";
@@ -159,11 +182,11 @@ const $=id=>document.getElementById(id);
 let busy=false,state=null;
 
 const info={
-barn:{name:"АМБАР",cost:100,x:1190,y:390},
+barn:{name:"САРАЙ",cost:100,x:1190,y:390},
 coop:{name:"КУРЯТНИК",cost:75,x:1440,y:650},
 garden:{name:"САД",cost:80,x:1000,y:760},
 mill:{name:"МЛИН",cost:150,x:600,y:350},
-stable:{name:"ХЛІВ",cost:200,x:350,y:760}
+stable:{name:"КОНЮШНЯ",cost:200,x:350,y:760}
 };
 
 async function request(path,method="GET",body){
@@ -177,6 +200,15 @@ if(!r.ok)throw new Error(d.error||"Помилка сервера");
 return d;
 }
 function msg(id,s){$(id).textContent=s}
+async function load(){
+try{
+if(!initData)throw new Error("Відкрий гру через кнопку в Telegram-боті.");
+paint(await request("/api/state"));
+}catch(e){
+msg("farmMessage",e.message);
+msg("arenaMessage",e.message);
+}
+}
 function paint(data){
 state=data;
 const p=data.player||{},g=data.game||{},f=data.farm||{};
@@ -184,7 +216,8 @@ $("level").textContent=p.level??1;
 $("xp").textContent=p.xp??0;
 $("coins").textContent=p.coins??0;
 const ph=Number(g.player_hp??100),eh=Number(g.enemy_hp??100);
-$("playerHp").textContent=ph;$("enemyHp").textContent=eh;
+$("playerHp").textContent=ph;
+$("enemyHp").textContent=eh;
 $("playerBar").style.width=Math.max(0,ph)+"%";
 $("enemyBar").style.width=Math.max(0,eh)+"%";
 const ended=g.status==="won"||g.status==="lost";
@@ -195,20 +228,20 @@ $("farmLevel").textContent="ФЕРМА • LV."+ (p.level||1);
 updateBuildMenu(data);
 draw();
 }
-async function load(){
-try{
-if(!initData)throw new Error("Відкрий гру через кнопку в Telegram-боті.");
-paint(await request("/api/state"));
-}catch(e){msg("farmMessage",e.message);msg("arenaMessage",e.message)}
-}
 async function runAction(path,body,messageId){
 if(busy)return;
 busy=true;
+updateInteract();
 try{
 const d=await request(path,"POST",body);
-paint(d);msg(messageId,d.message||"Готово!");
+paint(d);
+msg(messageId,d.message||"Готово!");
 }catch(e){msg(messageId,e.message)}
-finally{busy=false;await load()}
+finally{
+busy=false;
+await load();
+updateInteract();
+}
 }
 $("attack").onclick=()=>runAction("/api/action",{move:"attack"},"arenaMessage");
 $("heavy").onclick=()=>runAction("/api/action",{move:"heavy"},"arenaMessage");
@@ -221,10 +254,21 @@ $("arenaPage").classList.toggle("active",arena);
 $("farmPage").classList.toggle("active",!arena);
 $("arenaTab").classList.toggle("active",arena);
 $("farmTab").classList.toggle("active",!arena);
-if(!arena)resize();
+
+if(arena){
+document.body.classList.remove("farm-full");
+try{tg?.exitFullscreen?.()}catch(e){}
+}else{
+document.body.classList.add("farm-full");
+try{tg?.requestFullscreen?.()}catch(e){}
+try{tg?.expand()}catch(e){}
+setTimeout(resize,100);
+setTimeout(resize,400);
+}
 }
 $("arenaTab").onclick=()=>showPage("arena");
 $("farmTab").onclick=()=>showPage("farm");
+$("exitFarm").onclick=()=>showPage("arena");
 
 const canvas=$("world"),ctx=canvas.getContext("2d");
 const W=1800,H=1200,T=48;
@@ -234,10 +278,7 @@ let camera={x:0,y:0};
 let target=null,last=0;
 let keys={};
 let buildings=[];
-let chickens=[];
-let particles=[];
-let cropPlanted=false;
-let cropReady=false;
+let cropPlanted=false,cropReady=false;
 
 function resize(){
 const r=$("gameWrap").getBoundingClientRect();
@@ -274,20 +315,25 @@ rect(x-57,y-35,114,14,"#633c36");
 ctx.fillStyle="#914f43";
 ctx.beginPath();ctx.moveTo(x-61,y-34);ctx.lineTo(x,y-88);ctx.lineTo(x+61,y-34);ctx.fill();
 rect(x-14,y+3,28,40,"#704531");
-rect(x-40,y-12,18,18,"#79c5db");rect(x+22,y-12,18,18,"#79c5db");
+rect(x-40,y-12,18,18,"#79c5db");
+rect(x+22,y-12,18,18,"#79c5db");
 text("ТВІЙ ДІМ",x-34,y+58);
 }
 function barn(x,y,label){
 rect(x-42,y-22,84,58,"#b77a4c");
 rect(x-49,y-29,98,12,"#58352f");
-ctx.fillStyle="#78433e";ctx.beginPath();ctx.moveTo(x-52,y-28);ctx.lineTo(x,y-68);ctx.lineTo(x+52,y-28);ctx.fill();
+ctx.fillStyle="#78433e";
+ctx.beginPath();ctx.moveTo(x-52,y-28);ctx.lineTo(x,y-68);ctx.lineTo(x+52,y-28);ctx.fill();
 rect(x-14,y+4,28,32,"#65402e");
 text(label,x-30,y+52);
 }
 function pond(x,y){
-ctx.fillStyle="#376c43";ctx.beginPath();ctx.ellipse(x,y,115,72,0,0,Math.PI*2);ctx.fill();
-ctx.fillStyle="#438bb5";ctx.beginPath();ctx.ellipse(x,y-5,100,58,0,0,Math.PI*2);ctx.fill();
-rect(x-55,y-12,34,3,"#83cbe0");rect(x+25,y+15,28,3,"#83cbe0");
+ctx.fillStyle="#376c43";
+ctx.beginPath();ctx.ellipse(x,y,115,72,0,0,Math.PI*2);ctx.fill();
+ctx.fillStyle="#438bb5";
+ctx.beginPath();ctx.ellipse(x,y-5,100,58,0,0,Math.PI*2);ctx.fill();
+rect(x-55,y-12,34,3,"#83cbe0");
+rect(x+25,y+15,28,3,"#83cbe0");
 }
 function path(x1,y1,x2,y2){
 ctx.strokeStyle="#b78b5c";ctx.lineWidth=54;ctx.lineCap="square";
@@ -315,9 +361,10 @@ rect(x-9,y-5+bob,18,13,"#f4e8c9");
 rect(x+5,y-12+bob,9,9,"#f4e8c9");
 rect(x+10,y-14+bob,4,4,"#d94d4d");
 rect(x+11,y-9+bob,2,2,"#29213e");
-rect(x+7,y+7,3,7,"#c68a42");rect(x-4,y+7,3,7,"#c68a42");
+rect(x+7,y+7,3,7,"#c68a42");
+rect(x-4,y+7,3,7,"#c68a42");
 }
-function drawPlayer(t){
+function drawPlayer(){
 const x=player.x,y=player.y;
 const bob=Math.abs(Math.sin(player.step))*3;
 rect(x-13,y+15-bob,10,13,"#31518a");
@@ -328,8 +375,7 @@ rect(x-16,y-13-bob,32,31,"#315d9d");
 rect(x-11,y-8-bob,22,17,"#477eb9");
 rect(x-12,y-40-bob,24,25,"#d9aa7b");
 rect(x-15,y-45-bob,30,9,"#553a35");
-rect(x-10,y-50-bob,22,7,"#76503d");
-rect(x-7,y-31-bob,4,4,"#30243a");
+rect(x-10,y-31-bob,4,4,"#30243a");
 rect(x+5,y-31-bob,4,4,"#30243a");
 rect(x-3,y-21-bob,9,3,"#8d4c4b");
 }
@@ -338,7 +384,9 @@ if(!cw||!ch)return;
 ctx.clearRect(0,0,cw,ch);
 camera.x=Math.max(0,Math.min(W-cw,player.x-cw/2));
 camera.y=Math.max(0,Math.min(H-ch,player.y-ch/2));
-ctx.save();ctx.translate(-camera.x,-camera.y);
+ctx.save();
+ctx.translate(-camera.x,-camera.y);
+
 for(let y=0;y<H;y+=T)for(let x=0;x<W;x+=T){
 tile(x,y,((x/T+y/T)%2===0)?"#64964d":"#60914a");
 }
@@ -352,15 +400,19 @@ tree(220,230);tree(350,330);tree(550,190);tree(1120,200);
 tree(1570,520);tree(1660,720);tree(1350,940);tree(1150,1000);
 tree(250,950);tree(450,1030);tree(650,1040);tree(1650,180);
 house(820,250);
+
 const built=new Set(buildings.filter(b=>b.built).map(b=>b.id));
-if(built.has("barn"))barn(info.barn.x,info.barn.y,"АМБАР");
+if(built.has("barn"))barn(info.barn.x,info.barn.y,"САРАЙ");
 if(built.has("coop"))barn(info.coop.x,info.coop.y,"КУРЯТНИК");
-if(built.has("stable"))barn(info.stable.x,info.stable.y,"ХЛІВ");
+if(built.has("stable"))barn(info.stable.x,info.stable.y,"КОНЮШНЯ");
+
 if(built.has("mill")){
 const x=info.mill.x,y=info.mill.y;
 rect(x-28,y-10,56,55,"#d2ad77");
-ctx.fillStyle="#934d43";ctx.beginPath();ctx.moveTo(x-36,y-10);ctx.lineTo(x,y-48);ctx.lineTo(x+36,y-10);ctx.fill();
-rect(x-3,y-42,6,65,"#e5d4a8");rect(x-31,y-10,62,5,"#e5d4a8");
+ctx.fillStyle="#934d43";
+ctx.beginPath();ctx.moveTo(x-36,y-10);ctx.lineTo(x,y-48);ctx.lineTo(x+36,y-10);ctx.fill();
+rect(x-3,y-42,6,65,"#e5d4a8");
+rect(x-31,y-10,62,5,"#e5d4a8");
 text("МЛИН",x-18,y+62);
 }
 if(built.has("garden")){
@@ -372,9 +424,10 @@ const x=info.coop.x+Math.cos(i*2.4)*70;
 const y=info.coop.y+Math.sin(i*2.4)*50;
 drawChicken(x,y,performance.now());
 }
-drawPlayer(performance.now());
+drawPlayer();
 ctx.restore();
 }
+
 function updateBuildMenu(data){
 buildings=Array.isArray(data.buildings)?data.buildings:[];
 const coins=Number(data.player?.coins||0);
@@ -384,7 +437,7 @@ const item=buildings.find(x=>x.id===id);
 const built=!!item?.built;
 b.disabled=busy||built||coins<(info[id]?.cost||0);
 b.textContent=built?"✓ "+info[id].name+" — ПОБУДОВАНО":
-({barn:"🏚 АМБАР",coop:"🐔 КУРЯТНИК",garden:"🌳 САД",mill:"🌾 МЛИН",stable:"🐄 ХЛІВ"}[id])+" · "+info[id].cost;
+({barn:"🏚 САРАЙ",coop:"🐔 КУРЯТНИК",garden:"🌳 САД",mill:"🌾 МЛИН",stable:"🐄 КОНЮШНЯ"}[id])+" · "+info[id].cost;
 });
 }
 $("buildToggle").onclick=()=>$("buildMenu").classList.toggle("open");
@@ -395,24 +448,36 @@ await runAction("/api/building",{building_id:b.dataset.building},"farmMessage");
 };
 });
 
-function near(x,y,range=90){return Math.hypot(player.x-x,player.y-y)<range}
+function near(x,y,range=90){
+return Math.hypot(player.x-x,player.y-y)<range;
+}
 function currentAction(){
 const f=state?.farm||{};
-if(near(820,250,115))return {label:"🏡 ДІМ",fn:null};
-if(near(805,820,125)){
+const built=new Set(buildings.filter(b=>b.built).map(b=>b.id));
+
+if(near(820,250,115)){
+return {label:"🏡 ОСЕЛЯ",fn:()=>msg("farmMessage","Це твій дім!")};
+}
+if(near(805,820,125)||near(info.garden.x,info.garden.y,110)){
 if(!f.crop)return {label:"🌱 ПОСАДИТИ",fn:()=>farm("plant")};
 if(f.ready)return {label:"🌾 ЗІБРАТИ",fn:()=>farm("harvest")};
-return {label:"🌱 РОСТЕ",fn:null};
+return {label:"🌱 РОСТЕ",fn:()=>msg("farmMessage","Пшениця ще росте!")};
 }
 if(near(info.coop.x,info.coop.y,125)){
-if(!Number(f.chickens||0))return {label:"🐣 КУПИТИ",fn:()=>farm("buy_chicken")};
-if(Number(f.eggs||0)>0)return {label:"🥚 ЯЙЦЯ",fn:()=>farm("collect_eggs")};
-return {label:"🐔 КУРКИ",fn:null};
+if(!built.has("coop"))return {label:"🐔 КУРЯТНИК",fn:()=>msg("farmMessage","Спочатку побудуй курятник!")};
+if(!Number(f.chickens||0))return {label:"🐣 КУПИТИ КУРКУ",fn:()=>farm("buy_chicken")};
+if(Number(f.eggs||0)>0)return {label:"🥚 ЗІБРАТИ ЯЙЦЯ",fn:()=>farm("collect_eggs")};
+return {label:"🐔 МОЇ КУРКИ",fn:()=>msg("farmMessage","Курочки несуть яйця. Повертайся пізніше!")};
 }
-if(near(info.barn.x,info.barn.y,110))return {label:"🏚 АМБАР",fn:null};
-if(near(info.garden.x,info.garden.y,110))return {label:"🌳 САД",fn:null};
-if(near(info.mill.x,info.mill.y,100))return {label:"🌾 МЛИН",fn:null};
-if(near(info.stable.x,info.stable.y,100))return {label:"🐄 ХЛІВ",fn:null};
+if(near(info.mill.x,info.mill.y,100)){
+return {label:"🌾 МЛИН",fn:()=>msg("farmMessage","Млин побудований. Нові виробничі функції додамо окремо.")};
+}
+if(near(info.barn.x,info.barn.y,110)){
+return {label:"🏚 САРАЙ",fn:()=>msg("farmMessage","Тут зберігатимуться ресурси ферми.")};
+}
+if(near(info.stable.x,info.stable.y,110)){
+return {label:"🐄 КОНЮШНЯ",fn:()=>msg("farmMessage","Тут з'являться тварини.")};
+}
 return {label:"НЕМАЄ ДІЇ",fn:null};
 }
 $("interact").onclick=()=>{
@@ -428,7 +493,7 @@ $("interact").textContent=a.label;
 $("interact").disabled=busy||!a.fn;
 }
 
-let joyPointer=null,joyCenter=null;
+let joyPointer=null;
 const joy=$("joystick"),stick=$("stick");
 function setJoy(e){
 const r=joy.getBoundingClientRect();
@@ -441,17 +506,26 @@ player.dx=dx/max;player.dy=dy/max;
 target=null;
 }
 function stopJoy(){
-joyPointer=null;player.dx=0;player.dy=0;
+joyPointer=null;
+player.dx=0;player.dy=0;
 stick.style.transform="translate(0,0)";
 }
 joy.addEventListener("pointerdown",e=>{
-e.preventDefault();joyPointer=e.pointerId;joy.setPointerCapture(e.pointerId);setJoy(e);
+e.preventDefault();
+joyPointer=e.pointerId;
+joy.setPointerCapture(e.pointerId);
+setJoy(e);
 });
-joy.addEventListener("pointermove",e=>{if(e.pointerId===joyPointer)setJoy(e)});
-joy.addEventListener("pointerup",e=>{if(e.pointerId===joyPointer)stopJoy()});
+joy.addEventListener("pointermove",e=>{
+if(e.pointerId===joyPointer)setJoy(e);
+});
+joy.addEventListener("pointerup",e=>{
+if(e.pointerId===joyPointer)stopJoy();
+});
 joy.addEventListener("pointercancel",stopJoy);
 
 canvas.addEventListener("pointerdown",e=>{
+if(e.target!==canvas)return;
 const r=canvas.getBoundingClientRect();
 const x=e.clientX-r.left+camera.x;
 const y=e.clientY-r.top+camera.y;
@@ -469,17 +543,22 @@ window.addEventListener("keyup",e=>{keys[e.key.toLowerCase()]=false});
 
 function blocked(x,y){
 const obstacles=[
-[820,250,85],[info.barn.x,info.barn.y,60],
-[info.coop.x,info.coop.y,60],[info.stable.x,info.stable.y,60],
-[info.mill.x,info.mill.y,55],[1510,300,100]
+[820,250,85],
+[info.barn.x,info.barn.y,60],
+[info.coop.x,info.coop.y,60],
+[info.stable.x,info.stable.y,60],
+[info.mill.x,info.mill.y,55],
+[1510,300,100]
 ];
 for(const [ox,oy,r] of obstacles){
 if(Math.hypot(x-ox,y-oy)<r)return true;
 }
 return false;
 }
+
 function loop(t){
-const dt=Math.min((t-last)/16.67||1,2);last=t;
+const dt=Math.min((t-last)/16.67||1,2);
+last=t;
 let dx=0,dy=0;
 if(keys.arrowleft||keys.a)dx--;
 if(keys.arrowright||keys.d)dx++;
@@ -513,7 +592,8 @@ resize();
 load();
 }
 const tab=new URLSearchParams(location.search).get("tab");
-showPage(tab==="farm"?"farm":"arena");
+if(tab==="farm")showPage("farm");
+else showPage("arena");
 start();
 setInterval(()=>{if(state?.farm)load()},20000);
 })();
