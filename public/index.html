@@ -2,604 +2,661 @@
 <!doctype html>
 <html lang="uk">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#172b20">
-<title>Gamer Club — World</title>
+<meta name="theme-color" content="#182b36">
+<title>GAMER CLUB — NEW WORLD</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#17251d;color:#fff;font-family:Arial,sans-serif;touch-action:none}
-button{border:1px solid #607d5c;background:#2b4932;color:white;border-radius:10px;padding:11px;font-weight:bold;font-size:14px}
-button:active{background:#527b4e}
-button:disabled{opacity:.4}
-#app{height:100%;display:flex;flex-direction:column}
-header{height:49px;flex-shrink:0;background:#172b20;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-bottom:1px solid #46634a}
-#stats{font-size:12px;color:#d9e9cb}
-#scene{position:relative;flex:1;min-height:0;overflow:hidden}
+:root{--gold:#f5c76b;--panel:#182b36;--line:#40545a;--text:#f3ead5}
+body{margin:0;background:#101c25;color:var(--text);font-family:Arial,sans-serif;overflow:hidden;touch-action:none}
+button{border:1px solid #687b73;background:#263f42;color:white;border-radius:9px;padding:10px;font-weight:bold;font-size:13px}
+button:active{transform:scale(.96);background:#49665b}
+#app{height:100dvh;display:flex;flex-direction:column}
+header{height:49px;flex-shrink:0;background:#172b35;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-bottom:1px solid #53645c}
+.logo{font-weight:900;color:var(--gold);letter-spacing:1px}
+#stats{font-size:11px;color:#e8dfc9}
+nav{display:flex;gap:6px;padding:7px;background:#172b35}
+nav button{flex:1}
+nav button.active{background:#9b7135;border-color:#f5c76b;color:#fff}
+#scene{position:relative;flex:1;min-height:0;background:#263e36;overflow:hidden}
 canvas{display:block;width:100%;height:100%;touch-action:none}
-#nav{display:flex;gap:5px;padding:6px;background:#172b20;flex-shrink:0}
-#nav button{flex:1;font-size:12px;padding:12px 3px}
-#message{position:absolute;z-index:20;top:9px;left:50%;transform:translateX(-50%);padding:10px 14px;border-radius:12px;background:#17251eee;border:1px solid #79936d;display:none;text-align:center;font-size:13px;max-width:94%}
-#controls{position:absolute;left:12px;bottom:14px;display:grid;grid-template-columns:48px 48px 48px;grid-template-rows:48px 48px;gap:4px;z-index:4}
-#controls button{padding:0;font-size:22px;background:#172b20bb;border:1px solid #a3b99a;touch-action:none}
-#up{grid-column:2;grid-row:1}
-#left{grid-column:1;grid-row:2}
-#down{grid-column:2;grid-row:2}
-#right{grid-column:3;grid-row:2}
-#panel{position:absolute;z-index:8;bottom:8px;left:8px;right:8px;max-height:48%;overflow:auto;background:#17291ff5;border:1px solid #829b72;border-radius:14px;padding:12px;display:none}
-#panel h3{margin:0}
-#panel button{margin:4px}
-#panelHead{display:flex;align-items:center;justify-content:space-between}
-#buildScreen{position:absolute;inset:0;z-index:10;background:#14251df7;padding:14px;overflow:auto;display:none}
-#buildList{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.build{background:#294332;border:1px solid #607d5c;border-radius:12px;padding:12px}
-.build button{width:100%;margin-top:8px}
-.muted{font-size:12px;color:#c4d6bd}
-#arena{position:absolute;inset:0;z-index:7;background:#101b2b;display:none;overflow:auto}
-#arenaHeader{height:48px;padding:7px 10px;display:flex;align-items:center;justify-content:space-between;background:#192a40}
-#battleScene{height:43%;min-height:235px;width:100%;display:block}
-#battleInfo{padding:10px}
-.fighter{padding:10px;background:#1b3046;border:1px solid #425b73;border-radius:12px;margin-bottom:8px}
-.fighter h3{margin:0 0 5px;font-size:15px}
-.hp{height:12px;background:#425064;border-radius:10px;overflow:hidden;margin-top:6px}
-.hp span{height:100%;display:block;background:#5bd17a}
-.enemy .hp span{background:#e56a60}
-#battleText{min-height:23px;color:#f3d78c;font-size:13px;padding:2px}
-#battleButtons{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:0 10px 14px}
-#battleButtons button{min-height:48px}
+#hud{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;pointer-events:none}
+.hudbox{background:#13251dcc;border:1px solid #71816b;border-radius:8px;padding:6px 9px;font-size:11px}
+#controls{position:absolute;bottom:12px;left:12px;display:grid;grid-template-columns:42px 42px 42px;grid-template-rows:42px 42px;gap:3px}
+#controls button{padding:0;font-size:18px;background:#172b35cc;touch-action:none}
+#controls .up{grid-column:2}
+#controls .left{grid-column:1;grid-row:2}
+#controls .down{grid-column:2;grid-row:2}
+#controls .right{grid-column:3;grid-row:2}
+#interact{position:absolute;right:13px;bottom:20px;width:74px;height:74px;border-radius:50%;background:#986d30;border:3px solid #f4d28c;font-size:12px}
+#message{position:absolute;top:50px;left:50%;transform:translateX(-50%);background:#14252beF;padding:9px 13px;border-radius:9px;font-size:12px;display:none;z-index:5;max-width:90%;text-align:center}
+#bottom{height:116px;flex-shrink:0;background:#172832;border-top:1px solid #465b5a;padding:7px;overflow:auto}
+#actions{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#actions button{min-height:43px;font-size:11px}
+#inventory{font-size:11px;color:#d9d0b9;margin-top:7px;white-space:nowrap;overflow:auto}
+#arena{display:none;flex:1;min-height:0;position:relative;background:radial-gradient(ellipse at 50% 35%,#604b55,#211d32 65%,#101522)}
+#arenaCanvas{width:100%;height:100%;display:block}
+#battleHud{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:12px}
+.hpbox{width:46%;background:#171b2ddd;border:1px solid #a98a70;padding:8px;border-radius:9px;font-size:11px}
+.hpbar{height:9px;background:#482e37;border-radius:8px;margin-top:6px;overflow:hidden}
+.hpbar span{display:block;height:100%;background:#69c879;width:100%;transition:width .2s}
+#battleControls{position:absolute;bottom:12px;left:10px;right:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+#battleControls button{background:#523b53;border-color:#bca0b5;min-height:49px}
+#battleControls button:last-child{background:#986c36}
+#buildPanel{display:none;position:absolute;inset:12% 5% 12%;background:#172b35f5;border:1px solid #8b9479;border-radius:14px;padding:12px;z-index:8;overflow:auto}
+#buildPanel h3{margin:4px 0 12px;color:var(--gold)}
+.buildGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.buildGrid button{text-align:left;min-height:62px}
+#closeBuild{width:100%;margin-top:10px}
+@media(min-width:700px){#bottom{height:125px}#actions{max-width:800px;margin:auto}nav{justify-content:center}nav button{max-width:180px}}
 </style>
 </head>
 <body>
 <div id="app">
 <header>
- <b id="heading">🌾 FARM WORLD</b>
- <div id="stats">Завантаження...</div>
+<div class="logo">⚔ GAMER CLUB</div>
+<div id="stats">Завантаження...</div>
 </header>
+<nav>
+<button id="farmTab" class="active">🌾 FARM WORLD</button>
+<button id="arenaTab">⚔ ARENA</button>
+</nav>
 <div id="scene">
- <canvas id="world"></canvas>
- <div id="message"></div>
-
- <div id="controls">
-  <button id="up">▲</button>
-  <button id="left">◀</button>
-  <button id="down">▼</button>
-  <button id="right">▶</button>
- </div>
-
- <div id="panel"></div>
-
- <div id="buildScreen">
-  <div style="display:flex;justify-content:space-between;align-items:center">
-   <h3>🏗️ Будівництво</h3>
-   <button onclick="closeBuild()">✕</button>
-  </div>
-  <p class="muted">Обери споруду, потім торкнись вільного місця на карті.</p>
-  <div id="buildList"></div>
- </div>
-
- <div id="arena">
-  <div id="arenaHeader">
-   <b>⚔️ BATTLE ARENA</b>
-   <button onclick="showFarm()">🌾 Ферма</button>
-  </div>
-  <canvas id="battleScene"></canvas>
-  <div id="battleInfo"></div>
-  <div id="battleText"></div>
-  <div id="battleButtons">
-   <button onclick="fight('attack')">⚔️ Атака</button>
-   <button onclick="fight('heavy_attack')">💥 Сильний удар</button>
-   <button onclick="fight('heal')">❤️ Лікування</button>
-   <button onclick="newFight()">🔄 Нова битва</button>
-  </div>
- </div>
+<canvas id="world"></canvas>
+<div id="hud">
+<div class="hudbox" id="worldInfo">НОВИЙ СВІТ</div>
+<div class="hudbox" id="levelInfo">LVL 1</div>
 </div>
-<div id="nav">
- <button onclick="openBuild()">🏗️ Будувати</button>
- <button onclick="showFarm()">🌾 Ферма</button>
- <button onclick="showArena()">⚔️ Арена</button>
+<div id="message"></div>
+<div id="controls">
+<button class="up" data-dir="up">▲</button>
+<button class="left" data-dir="left">◀</button>
+<button class="down" data-dir="down">▼</button>
+<button class="right" data-dir="right">▶</button>
+</div>
+<button id="interact">ДІЯ</button>
+<div id="buildPanel">
+<h3>🏗 Будівництво</h3>
+<div class="buildGrid" id="buildGrid"></div>
+<button id="closeBuild">ЗАКРИТИ</button>
+</div>
+</div>
+<div id="arena">
+<canvas id="arenaCanvas"></canvas>
+<div id="battleHud">
+<div class="hpbox">🛡 ГЕРОЙ <span id="heroHpText">100</span>/100<div class="hpbar"><span id="heroBar"></span></div></div>
+<div class="hpbox">👹 СУПЕРНИК <span id="enemyHpText">0</span><div class="hpbar"><span id="enemyBar"></span></div></div>
+</div>
+<div id="battleControls">
+<button id="attack">⚔ УДАР</button>
+<button id="heavy">💥 СИЛЬНИЙ</button>
+<button id="heal">💚 ЛІКУВАННЯ</button>
+</div>
+</div>
+<div id="bottom">
+<div id="actions">
+<button id="buildButton">🏗 Будувати</button>
+<button id="plantButton">🌱 Посадити</button>
+<button id="harvestButton">🌾 Зібрати</button>
+<button id="chickenButton">🐔 Курка</button>
+</div>
+<div id="inventory">Ресурси завантажуються...</div>
 </div>
 </div>
 
 <script>
-const tg=window.TeleGRAM?.WebApp||window.Telegram?.WebApp;
-if(tg){tg.ready();tg.expand();}
-
 const API="https://gamer-club-2027-v2.vano2803krim.workers.dev";
-const W=2400,H=1800;
-const world=document.getElementById("world");
-const c=world.getContext("2d");
-const battleCanvas=document.getElementById("battleScene");
-const bc=battleCanvas.getContext("2d");
-const panel=document.getElementById("panel");
-const message=document.getElementById("message");
+const tg=window.Telegram?.WebApp;
+tg?.ready();
+tg?.expand();
 
-let data=null;
-let player={x:1050,y:900};
+const $=id=>document.getElementById(id);
+const canvas=$("world"),ctx=canvas.getContext("2d");
+const battleCanvas=$("arenaCanvas"),bctx=battleCanvas.getContext("2d");
+
+let state=null;
+let mode="farm";
+let player={x:8,y:8};
 let camera={x:0,y:0};
-let vw=0,vh=0,scale=1;
-let held={x:0,y:0};
-let moving=false;
-let destination=null;
-let selected=null;
-let placing=null;
-let last=0,walk=0;
-let battleTime=0;
+let moving={x:0,y:0};
+let selectedPlot=null;
+let selectedBuilding=null;
+let battleAnim=0;
+let attackEffect=0;
+let lastMove=0;
+let moveTimer=null;
 
-const buildings={
- house:{name:"🏠 Оселя",cost:0},
- barn:{name:"🏚️ Сарай",cost:100},
- coop:{name:"🐔 Курятник",cost:75},
- garden:{name:"🌳 Сад",cost:80},
- mill:{name:"⚙️ Млин",cost:150},
- stable:{name:"🐴 Конюшня",cost:200}
-};
+const TILE=48;
+const MAP_W=40,MAP_H=30;
 
-const plots=[
- {id:"plot_1",x:820,y:1060},{id:"plot_2",x:920,y:1060},
- {id:"plot_3",x:1020,y:1060},{id:"plot_4",x:820,y:1160},
- {id:"plot_5",x:920,y:1160},{id:"plot_6",x:1020,y:1160}
-];
+function authHeaders(){
+ return {
+  "Content-Type":"application/json",
+  "X-Telegram-Init-Data":tg?.initData||""
+ };
+}
 
-function headers(){
- const h={"Content-Type":"application/json"};
- if(tg?.initData)h["X-Telegram-Init-Data"]=tg.initData;
- return h;
+async function api(path,data){
+ const res=await fetch(API+path,{
+  method:data?"POST":"GET",
+  headers:authHeaders(),
+  body:data?JSON.stringify(data):undefined
+ });
+ const json=await res.json();
+ if(!res.ok||json.error)throw new Error(json.error||"Помилка сервера");
+ return json;
 }
-async function api(path,body){
- const options={method:body===undefined?"GET":"POST",headers:headers()};
- if(body!==undefined)options.body=JSON.stringify(body);
- const r=await fetch(API+path,options);
- const j=await r.json();
- if(!r.ok||j.error)throw Error(j.error||"Помилка сервера");
- return j;
+
+function say(text){
+ const box=$("message");
+ box.textContent=text;
+ box.style.display="block";
+ clearTimeout(box.timer);
+ box.timer=setTimeout(()=>box.style.display="none",2200);
 }
-function say(t){
- message.textContent=t;
- message.style.display="block";
- clearTimeout(say.timer);
- say.timer=setTimeout(()=>message.style.display="none",2400);
-}
+
 async function load(){
  try{
-  const r=await api("/api/state");
-  data=r.state||r;
-  const p=data.player||{};
-  document.getElementById("stats").textContent=
-   `⭐ ${p.level||1}  🪙 ${p.coins||0}  ✨ ${p.xp||0}`;
-  if(!data._initialized){
-   data._initialized=true;
-   drawBuildMenu();
-  }
-  renderBattleInfo();
- }catch(e){say(e.message);}
+  state=await api("/api/v2/state");
+  player.x=state.world.x;
+  player.y=state.world.y;
+  renderStats();
+  renderInventory();
+  drawWorld();
+  renderBuilds();
+  updateBattle();
+ }catch(e){say(e.message)}
 }
-function resize(){
- const d=Math.min(devicePixelRatio||1,2);
- let r=world.getBoundingClientRect();
- world.width=Math.round(r.width*d);
- world.height=Math.round(r.height*d);
- c.setTransform(d,0,0,d,0,0);
- vw=r.width;vh=r.height;
 
- r=battleCanvas.getBoundingClientRect();
- battleCanvas.width=Math.round(r.width*d);
- battleCanvas.height=Math.round(r.height*d);
- bc.setTransform(d,0,0,d,0,0);
+function renderStats(){
+ if(!state)return;
+ const p=state.player;
+ $("stats").textContent=`🪙 ${p.coins} | ⭐ LV ${p.level}`;
+ $("levelInfo").textContent=`LVL ${p.level} · XP ${p.xp}`;
+ $("worldInfo").textContent=`🌍 ЗЕМЛЯ ${state.world.land_level}`;
+}
+
+function renderInventory(){
+ if(!state)return;
+ const names={
+  wood:"🪵",stone:"🪨",wheat:"🌾",flour:"🥣",
+  bread:"🍞",milk:"🥛",eggs:"🥚",coins:"🪙"
+ };
+ $("inventory").textContent=state.inventory
+ .map(i=>`${names[i.item]||i.item} ${i.amount}`).join("　");
+}
+
+function resize(){
+ const r=canvas.getBoundingClientRect();
+ const d=Math.min(devicePixelRatio||1,2);
+ canvas.width=Math.floor(r.width*d);
+ canvas.height=Math.floor(r.height*d);
+ ctx.setTransform(d,0,0,d,0,0);
+
+ const b=battleCanvas.getBoundingClientRect();
+ battleCanvas.width=Math.floor(b.width*d);
+ battleCanvas.height=Math.floor(b.height*d);
+ bctx.setTransform(d,0,0,d,0,0);
+ drawWorld();
+ drawBattle();
 }
 window.addEventListener("resize",resize);
-setTimeout(resize,100);
 
-function listBuildings(){return data?.buildings||[];}
-function listAnimals(){return data?.animals||[];}
-function listPlots(){return data?.plots||[];}
-function getBuilding(id){return listBuildings().find(b=>(b.building_id||b.id)===id);}
-function owned(id){return !!getBuilding(id);}
-function built(id){
- const b=getBuilding(id);
- return !!b&&!b.constructing&&b.built!==false;
+function hash(x,y){
+ let n=Math.sin(x*127.1+y*311.7)*43758.5453;
+ return n-Math.floor(n);
 }
-function posBuilding(b){
- const defaults={
-  house:[1050,500],barn:[1400,750],coop:[1600,950],
-  garden:[650,750],mill:[1350,1100],stable:[1750,650]
- };
- const d=defaults[b.building_id||b.id]||[1300,900];
- return {x:Number(b.x)||d[0],y:Number(b.y)||d[1]};
-}
-function toScreen(x,y){
- return {x:(x-camera.x)*scale+vw/2,y:(y-camera.y)*scale+vh/2};
-}
-function toWorld(x,y){
- return {x:(x-vw/2)/scale+camera.x,y:(y-vh/2)/scale+camera.y};
-}
-function cameraUpdate(){
- camera.x=player.x;
- camera.y=player.y;
-}
-function rect(x,y,w,h,color){
- c.fillStyle=color;c.fillRect(x,y,w,h);
-}
-function drawTree(x,y){
- rect(x-5,y+8,10,25,"#67472c");
- rect(x-19,y-15,38,34,"#2d6338");
- rect(x-13,y-24,26,23,"#478347");
- rect(x-7,y-17,7,7,"#80a94f");
-}
-function drawWorld(){
- const ox=vw/2-camera.x*scale,oy=vh/2-camera.y*scale;
- c.save();c.translate(ox,oy);c.scale(scale,scale);
 
- // Земля и поля
- rect(0,0,W,H,"#6d9950");
- for(let y=0;y<H;y+=100)for(let x=0;x<W;x+=100){
-  if((x/100+y/100)%2===0)rect(x,y,100,100,"#75a457");
- }
- // Река
- rect(0,0,250,H,"#4e9baa");
- rect(0,0,15,H,"#78c2c4");
- // Дороги
- rect(250,820,2150,100,"#bca477");
- rect(1080,0,100,1800,"#bca477");
- rect(250,862,2150,7,"#d9c398");
- rect(1125,0,7,1800,"#d9c398");
-
- // Лесные массивы по краям
- for(let i=0;i<145;i++){
-  const x=320+(i*173)%2000;
-  const y=90+(i*127)%1600;
-  if(x>650&&x<1800&&y>350&&y<1400)continue;
-  drawTree(x,y);
- }
-
- // Забор фермы
- c.strokeStyle="#d6c18e";c.lineWidth=9;
- c.strokeRect(430,280,1740,1370);
- c.lineWidth=3;c.strokeStyle="#8a6945";
- c.strokeRect(440,290,1720,1350);
-
- // Декоративные камни
- for(let i=0;i<45;i++){
-  const x=350+(i*211)%1950,y=180+(i*137)%1500;
-  c.fillStyle="#89917b";
-  c.fillRect(x,y,12,8);
- }
- c.restore();
+function tileColor(x,y){
+ const n=hash(x,y);
+ if((x<4||x>35||y<3||y>26)&&n>.28)return "#344b3d";
+ if(n>.94)return "#526747";
+ if(n>.85)return "#3e6043";
+ return "#496b48";
 }
+
+function drawTree(x,y,s=1){
+ const px=x*TILE,py=y*TILE;
+ ctx.fillStyle="#49352a";
+ ctx.fillRect(px+18*s,py+25*s,10*s,22*s);
+ ctx.fillStyle="#244b36";
+ ctx.beginPath();ctx.arc(px+23*s,py+19*s,19*s,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle="#376b43";
+ ctx.beginPath();ctx.arc(px+14*s,py+15*s,11*s,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle="#52794b";
+ ctx.beginPath();ctx.arc(px+28*s,py+10*s,8*s,0,Math.PI*2);ctx.fill();
+}
+
 function drawBuilding(b){
- const id=b.building_id||b.id,p=posBuilding(b),s=toScreen(p.x,p.y);
- const z=scale;
- c.save();c.translate(s.x,s.y);
- c.fillStyle="#26382a99";
- c.fillRect(-42*z,17*z,84*z,12*z);
-
- if(b.constructing||b.built===false){
-  rect(-30*z,-25*z,60*z,48*z,"#88704c");
-  c.strokeStyle="#ffe09b";c.lineWidth=3;
-  c.strokeRect(-34*z,-29*z,68*z,56*z);
-  c.fillStyle="white";c.textAlign="center";
-  c.font=`${Math.max(12,14*z)}px Arial`;
-  c.fillText("🔨",0,-35*z);
- }else{
-  const colors={house:"#c6a16c",barn:"#a65d45",coop:"#e2d3a1",garden:"#5d9850",mill:"#a6b8bd",stable:"#9b795b"};
-  rect(-35*z,-23*z,70*z,46*z,"#61462d");
-  rect(-31*z,-29*z,62*z,44*z,colors[id]||"#b58b5a");
-  c.fillStyle=id==="barn"?"#713c31":"#725037";
-  c.beginPath();c.moveTo(-39*z,-25*z);c.lineTo(0,-55*z);c.lineTo(39*z,-25*z);c.fill();
-  rect(-9*z,-5*z,18*z,20*z,"#513a2b");
-  rect(-24*z,-17*z,10*z,10*z,"#d9edf0");
-  rect(14*z,-17*z,10*z,10*z,"#d9edf0");
-  if(Number(b.level)>1){
-   c.fillStyle="#fff";c.textAlign="center";
-   c.font=`${Math.max(11,13*z)}px Arial`;
-   c.fillText("⭐"+b.level,0,-61*z);
-  }
+ const x=b.x*TILE,y=b.y*TILE;
+ const ready=b.ready_at<=Date.now()/1000;
+ const colors={
+  house:["#a56d42","#e2c18a"],
+  barn:["#9b493d","#e7d0a0"],
+  coop:["#c2a16b","#eee0b8"],
+  garden:["#527d45","#a4c56a"],
+  mill:["#80634a","#d2b27d"],
+  stable:["#75503d","#c9a47b"],
+  bakery:["#9a6740","#e6c28c"]
+ };
+ const c=colors[b.type]||colors.house;
+ ctx.fillStyle="#26362c";
+ ctx.fillRect(x-3,y+28,54,10);
+ ctx.fillStyle=c[0];
+ ctx.fillRect(x+3,y+9,42,32);
+ ctx.fillStyle=c[1];
+ ctx.beginPath();
+ ctx.moveTo(x,y+12);ctx.lineTo(x+24,y-7);ctx.lineTo(x+49,y+12);ctx.closePath();ctx.fill();
+ ctx.fillStyle="#533b2b";
+ ctx.fillRect(x+18,y+23,12,18);
+ ctx.fillStyle="#d9d0a0";
+ ctx.fillRect(x+7,y+18,9,9);
+ ctx.fillRect(x+34,y+18,9,9);
+ if(!ready){
+  ctx.fillStyle="#1c2020";
+  ctx.fillRect(x+5,y-15,40,5);
+  ctx.fillStyle="#e5c46c";
+  const progress=Math.max(0,Math.min(1,(Date.now()/1000-b.started_at)/(b.ready_at-b.started_at||1)));
+  ctx.fillRect(x+5,y-15,40*progress,5);
  }
- c.fillStyle="#fff";c.textAlign="center";
- c.font=`${Math.max(10,12*z)}px Arial`;
- c.fillText(buildings[id]?.name||id,0,60*z);
- c.restore();
 }
+
 function drawPlot(p){
- const s=toScreen(p.x,p.y);
- const crop=listPlots().find(q=>(q.plot_id||q.id)===p.id);
- c.fillStyle="#68472b";c.fillRect(s.x-24*scale,s.y-17*scale,48*scale,34*scale);
- c.strokeStyle="#d7b77d";c.lineWidth=2;c.strokeRect(s.x-24*scale,s.y-17*scale,48*scale,34*scale);
- if(crop?.crop){
-  for(let i=0;i<4;i++){
-   c.fillStyle="#65bd48";
-   c.fillRect(s.x+(-14+i*9)*scale,s.y-10*scale,5*scale,20*scale);
+ const x=p.x*TILE,y=p.y*TILE;
+ ctx.fillStyle="#634c35";
+ ctx.fillRect(x,y, TILE-2,TILE-2);
+ ctx.strokeStyle="#95724c";
+ ctx.lineWidth=2;
+ for(let i=1;i<4;i++){
+  ctx.beginPath();ctx.moveTo(x+4,y+i*11);ctx.lineTo(x+TILE-6,y+i*11);ctx.stroke();
+ }
+ if(p.crop){
+  const ripe=p.ready_at<=Date.now()/1000;
+  for(let i=0;i<3;i++){
+   ctx.fillStyle=ripe?"#d9bd4d":"#78a84c";
+   ctx.fillRect(x+10+i*10,y+12+(i%2)*5,4,15);
+   ctx.fillStyle="#42713e";
+   ctx.fillRect(x+5+i*12,y+16,8,4);
   }
-  c.fillStyle="#fff";c.textAlign="center";
-  c.font=`${Math.max(12,17*scale)}px Arial`;
-  c.fillText("🌾",s.x,s.y-19*scale);
- }else{
-  c.fillStyle="#fff";c.textAlign="center";
-  c.font=`${Math.max(14,20*scale)}px Arial`;
-  c.fillText("+",s.x,s.y+7*scale);
  }
 }
-function drawAnimals(){
- listAnimals().forEach((a,i)=>{
-  const x=Number(a.x)||1450+(i%3)*70;
-  const y=Number(a.y)||1250+Math.floor(i/3)*60;
-  const s=toScreen(x,y);
-  const emoji=a.kind==="cow"?"🐄":a.kind==="horse"?"🐎":"🐔";
-  c.textAlign="center";c.font=`${Math.max(19,30*scale)}px Arial`;
-  c.fillText(emoji,s.x,s.y+Math.sin(walk+i)*2);
- });
+
+function drawAnimal(a){
+ const x=a.x*TILE,y=a.y*TILE;
+ ctx.fillStyle="#1b2822";
+ ctx.beginPath();ctx.ellipse(x+23,y+30,14,9,0,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle=a.type==="chicken"?"#f0dfb7":"#d5d0c3";
+ ctx.beginPath();ctx.ellipse(x+22,y+25,12,9,0,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle="#f1c45c";
+ ctx.beginPath();ctx.arc(x+32,y+20,6,0,Math.PI*2);ctx.fill();
+ ctx.fillRect(x+34,y+21,7,3);
+ ctx.fillStyle="#342b24";
+ ctx.fillRect(x+18,y+35,3,8);
+ ctx.fillRect(x+27,y+35,3,8);
 }
-function drawPlayer(){
- const s=toScreen(player.x,player.y),z=scale;
- const bob=moving?Math.sin(walk)*2:0;
- c.save();c.translate(s.x,s.y+bob);
- rect(-12*z,-2*z,24*z,19*z,"#243247");
- rect(-10*z,-8*z,20*z,14*z,"#376b94");
- rect(-9*z,-26*z,18*z,19*z,"#e7bd98");
- rect(-10*z,-29*z,20*z,7*z,"#49392d");
- rect(-6*z,-19*z,3*z,3*z,"#fff");
- rect(3*z,-19*z,3*z,3*z,"#fff");
- rect(-8*z,16*z,6*z,9*z,"#242b35");
- rect(2*z,16*z,6*z,9*z,"#242b35");
- c.restore();
+
+function drawPlayer(x,y){
+ const px=x*TILE,py=y*TILE;
+ const bob=Math.sin(Date.now()/130)*2;
+ ctx.fillStyle="#17221e";
+ ctx.beginPath();ctx.ellipse(px+24,py+43,12,5,0,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle="#344a79";
+ ctx.fillRect(px+13,py+24+bob,22,18);
+ ctx.fillStyle="#d5a16f";
+ ctx.fillRect(px+16,py+7+bob,16,17);
+ ctx.fillStyle="#493426";
+ ctx.fillRect(px+14,py+5+bob,19,6);
+ ctx.fillStyle="#e9e0c7";
+ ctx.fillRect(px+19,py+13+bob,3,3);
+ ctx.fillRect(px+27,py+13+bob,3,3);
+ ctx.fillStyle="#28394b";
+ ctx.fillRect(px+14,py+40,8,7);
+ ctx.fillRect(px+27,py+40,8,7);
 }
-function draw(){
- if(!vw||!vh)return;
- c.clearRect(0,0,vw,vh);
+
+function drawWorld(){
+ if(!state)return;
+ const w=canvas.clientWidth,h=canvas.clientHeight;
+ if(!w||!h)return;
+ const scale=Math.min(w/(TILE*9),h/(TILE*7));
+ const viewW=w/scale,viewH=h/scale;
+ camera.x=player.x*TILE-viewW/2;
+ camera.y=player.y*TILE-viewH/2;
+ camera.x=Math.max(0,Math.min(MAP_W*TILE-viewW,camera.x));
+ camera.y=Math.max(0,Math.min(MAP_H*TILE-viewH,camera.y));
+
+ ctx.save();
+ ctx.clearRect(0,0,w,h);
+ ctx.scale(scale,scale);
+ ctx.translate(-camera.x,-camera.y);
+
+ const x0=Math.max(0,Math.floor(camera.x/TILE)-1);
+ const y0=Math.max(0,Math.floor(camera.y/TILE)-1);
+ const x1=Math.min(MAP_W,Math.ceil((camera.x+viewW)/TILE)+1);
+ const y1=Math.min(MAP_H,Math.ceil((camera.y+viewH)/TILE)+1);
+
+ for(let y=y0;y<y1;y++){
+  for(let x=x0;x<x1;x++){
+   ctx.fillStyle=tileColor(x,y);
+   ctx.fillRect(x*TILE,y*TILE,TILE,TILE);
+   if(hash(x+80,y+20)>.94)drawTree(x,y,.65);
+   if(hash(x+30,y+70)>.985){
+    ctx.fillStyle="#9aa08a";
+    ctx.fillRect(x*TILE+20,y*TILE+20,8,7);
+   }
+  }
+ }
+
+ ctx.fillStyle="#4b806d";
+ ctx.fillRect(0,0,MAP_W*TILE,3*TILE);
+ ctx.fillStyle="#326b78";
+ ctx.fillRect(0,0,MAP_W*TILE,2*TILE);
+
+ state.plots.forEach(drawPlot);
+ state.buildings.forEach(drawBuilding);
+ state.animals.forEach(drawAnimal);
+ drawPlayer(player.x,player.y);
+
+ ctx.strokeStyle="#f3d18b";
+ ctx.lineWidth=2;
+ ctx.strokeRect(player.x*TILE+2,player.y*TILE+2,TILE-4,TILE-4);
+ ctx.restore();
+}
+
+function renderBuilds(){
+ const grid=$("buildGrid");
+ grid.innerHTML="";
+ for(const [type,b] of Object.entries(state.buildingTypes)){
+  if(type==="house")continue;
+  const button=document.createElement("button");
+  button.textContent=`🏠 ${b.name}\n🪙 ${b.cost}`;
+  button.onclick=()=>{
+   selectedBuilding=type;
+   $("buildPanel").style.display="none";
+   say(`Обери місце на мапі для: ${b.name}`);
+  };
+  grid.appendChild(button);
+ }
+}
+
+async function sendMove(){
+ if(!moving.x&&!moving.y)return;
+ const now=Date.now();
+ if(now-lastMove<170)return;
+ lastMove=now;
+ const nx=Math.max(1,Math.min(38,player.x+moving.x*.55));
+ const ny=Math.max(1,Math.min(28,player.y+moving.y*.55));
+ player.x=nx;player.y=ny;
  drawWorld();
- plots.forEach(drawPlot);
- listBuildings().forEach(drawBuilding);
- drawAnimals();
- drawPlayer();
- if(placing){
-  const s=toScreen(placing.x,placing.y);
-  c.strokeStyle="#fff";c.lineWidth=3;c.setLineDash([7,5]);
-  c.beginPath();c.arc(s.x,s.y,38*scale,0,Math.PI*2);c.stroke();c.setLineDash([]);
- }
+ try{
+  await api("/api/v2/move",{x:player.x,y:player.y});
+ }catch(e){}
 }
-function frame(t){
- const dt=Math.min((t-last)/1000||0,.04);last=t;
- let dx=held.x,dy=held.y;
- if(destination){
-  const x=destination.x-player.x,y=destination.y-player.y;
-  const d=Math.hypot(x,y);
-  if(d<12){destination=null;dx=0;dy=0;}
-  else{dx=x/d;dy=y/d;}
- }
- moving=Math.abs(dx)+Math.abs(dy)>.05;
- if(moving){
-  const l=Math.hypot(dx,dy);dx/=l;dy/=l;
-  player.x=Math.max(280,Math.min(W-40,player.x+dx*230*dt));
-  player.y=Math.max(40,Math.min(H-40,player.y+dy*230*dt));
-  walk+=dt*12;
- }
- cameraUpdate();
- draw();
- requestAnimationFrame(frame);
-}
-requestAnimationFrame(frame);
 
-// Управление — только удержанием кнопки или одной заданной точкой.
-// Тап по экрану не запускает бесконечное движение.
-function bindMove(id,x,y){
- const el=document.getElementById(id);
- el.addEventListener("pointerdown",e=>{
-  e.preventDefault();el.setPointerCapture(e.pointerId);
-  held={x,y};destination=null;
+function startMove(x,y){
+ moving={x,y};
+ if(moveTimer)clearInterval(moveTimer);
+ sendMove();
+ moveTimer=setInterval(sendMove,180);
+}
+function stopMove(){
+ moving={x:0,y:0};
+ if(moveTimer)clearInterval(moveTimer);
+ moveTimer=null;
+}
+
+document.querySelectorAll("[data-dir]").forEach(button=>{
+ const dirs={
+  up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]
+ };
+ const [x,y]=dirs[button.dataset.dir];
+ button.addEventListener("pointerdown",e=>{
+  e.preventDefault();
+  button.setPointerCapture(e.pointerId);
+  startMove(x,y);
  });
- const stop=()=>{held={x:0,y:0};};
- el.addEventListener("pointerup",stop);
- el.addEventListener("pointercancel",stop);
- el.addEventListener("lostpointercapture",stop);
-}
-bindMove("up",0,-1);
-bindMove("down",0,1);
-bindMove("left",-1,0);
-bindMove("right",1,0);
+ button.addEventListener("pointerup",stopMove);
+ button.addEventListener("pointercancel",stopMove);
+ button.addEventListener("lostpointercapture",stopMove);
+});
 
-world.addEventListener("pointerdown",async e=>{
- if(placing){
-  const r=world.getBoundingClientRect();
-  const p=toWorld(e.clientX-r.left,e.clientY-r.top);
-  if(p.x<280||p.x>2150||p.y<100||p.y>1650){say("Обери місце на фермі");return;}
+canvas.addEventListener("pointerdown",async e=>{
+ if(!state)return;
+ const r=canvas.getBoundingClientRect();
+ const scale=Math.min(r.width/(TILE*9),r.height/(TILE*7));
+ const sx=(e.clientX-r.left)/scale+camera.x;
+ const sy=(e.clientY-r.top)/scale+camera.y;
+ const x=Math.floor(sx/TILE),y=Math.floor(sy/TILE);
+
+ if(selectedBuilding){
   try{
-   await api("/api/building",{building_id:placing.id,x:Math.round(p.x),y:Math.round(p.y)});
-   placing=null;
-   await load();
-   drawBuildMenu();
+   state=await api("/api/v2/build",{type:selectedBuilding,x,y});
+   selectedBuilding=null;
+   renderStats();renderInventory();renderBuilds();drawWorld();
    say("Будівництво розпочато!");
-  }catch(err){say(err.message);}
+  }catch(err){say(err.message)}
   return;
  }
- const r=world.getBoundingClientRect();
- const p=toWorld(e.clientX-r.left,e.clientY-r.top);
- const obj=nearest(p.x,p.y);
- if(obj){
-  if(Math.hypot(player.x-obj.x,player.y-obj.y)>65){
-   destination={x:obj.x,y:obj.y};
-   selected=obj;
-  }else openObject(obj);
- }else{
-  destination={x:p.x,y:p.y};
-  selected=null;
+
+ const plot=state.plots.find(p=>p.x===x&&p.y===y);
+ if(plot){
+  selectedPlot=plot;
+  say(plot.crop?"Ділянка з урожаєм":"Вільна ділянка");
+  return;
+ }
+
+ const building=state.buildings.find(b=>Math.abs(b.x-x)<1&&Math.abs(b.y-y)<1);
+ if(building){
+  say(`${state.buildingTypes[building.type]?.name||building.type} · рівень ${building.level}`);
  }
 });
 
-function nearest(x,y){
- let found=null,best=Infinity;
- plots.forEach(p=>{
-  const d=Math.hypot(x-p.x,y-p.y);
-  if(d<best){best=d;found={type:"plot",id:p.id,x:p.x,y:p.y};}
- });
- listBuildings().forEach(b=>{
-  const p=posBuilding(b),d=Math.hypot(x-p.x,y-p.y);
-  if(d<best){best=d;found={type:"building",id:b.building_id||b.id,x:p.x,y:p.y};}
- });
- return best<100?found:null;
-}
-function openObject(o){
- if(o.type==="plot")openPlot(o.id);
- else openBuilding(o.id);
-}
-function closePanel(){panel.style.display="none";}
-function showPanel(title,html){
- panel.innerHTML=`<div id="panelHead"><h3>${title}</h3><button onclick="closePanel()">✕</button></div>${html}`;
- panel.style.display="block";
-}
-function openPlot(id){
- const p=listPlots().find(q=>(q.plot_id||q.id)===id);
- if(p?.crop){
-  showPanel("🌱 Грядка",`<p>${p.ready?"Урожай готовий!":"Пшениця росте..."}</p>
-   <button ${p.ready?"":"disabled"} onclick="farmAction('harvest_plot',{plot_id:'${id}'})">🌾 Зібрати</button>`);
- }else{
-  showPanel("🌱 Вільна грядка",`<button onclick="farmAction('plant_plot',{plot_id:'${id}'})">🌾 Посадити пшеницю</button>`);
- }
-}
-function openBuilding(id){
- const b=getBuilding(id);
- if(!b)return;
- if(b.constructing||b.built===false){
-  const sec=Math.max(0,Math.ceil(Number(b.ready_at||0)-Date.now()/1000));
-  showPanel(buildings[id]?.name||id,`<p>🔨 Будівництво. Залишилось ${sec} сек.</p>`);
+$("interact").onclick=async()=>{
+ if(selectedPlot){
+  try{
+   if(selectedPlot.crop){
+    await api("/api/v2/farm",{action:"harvest",plot_id:selectedPlot.id});
+    say("Урожай зібрано!");
+   }else{
+    await api("/api/v2/farm",{action:"plant",crop:"wheat",plot_id:selectedPlot.id});
+    say("Пшеницю посаджено!");
+   }
+   selectedPlot=null;
+   await load();
+  }catch(e){say(e.message)}
   return;
  }
- let html=`<p>Рівень: ${b.level||1}</p><button onclick="upgrade('${id}')">⬆️ Покращити</button>`;
- if(id==="mill")html+=`<button onclick="farmAction('mill_start')">⚙️ Переробити пшеницю</button><button onclick="farmAction('mill_collect')">📦 Забрати борошно</button>`;
- if(id==="coop")html+=`<button onclick="farmAction('buy_chicken')">🐔 Купити курку</button><button onclick="farmAction('collect_eggs')">🥚 Зібрати яйця</button>`;
- if(id==="stable")html+=`<button onclick="farmAction('buy_horse')">🐎 Купити коня</button><button onclick="farmAction('feed_horse')">🥕 Годувати</button><button onclick="farmAction('train_horse')">🏇 Тренувати</button>`;
- if(id==="garden")html+=`<button onclick="farmAction('buy_cow')">🐄 Купити корову</button><button onclick="farmAction('milk_cow')">🥛 Зібрати молоко</button>`;
- if(id==="barn"){
-  const inv=data?.inventory||[];
-  html+="<p>📦 Склад</p>"+inv.map(i=>`<div>${i.item}: ${i.amount}</div>`).join("");
+ const near=state.buildings.find(b=>Math.hypot(b.x-player.x,b.y-player.y)<2);
+ if(near){say(state.buildingTypes[near.type]?.name||near.type);return}
+ say("Підійди ближче до об'єкта або обери ділянку");
+};
+
+$("buildButton").onclick=()=>{
+ $("buildPanel").style.display="block";
+};
+$("closeBuild").onclick=()=>{
+ $("buildPanel").style.display="none";
+ selectedBuilding=null;
+};
+
+$("plantButton").onclick=()=>{
+ const plot=state.plots.find(p=>!p.crop);
+ if(!plot){say("Немає вільних ділянок");return}
+ selectedPlot=plot;
+ say("Натисни ДІЯ, щоб посадити пшеницю");
+};
+$("harvestButton").onclick=()=>{
+ const plot=state.plots.find(p=>p.crop&&p.ready_at<=Date.now()/1000);
+ if(!plot){say("Готового врожаю немає");return}
+ selectedPlot=plot;
+ $("interact").click();
+};
+$("chickenButton").onclick=async()=>{
+ try{
+  state=await api("/api/v2/farm",{action:"buy_chicken"});
+  await load();say("Курку придбано!");
+ }catch(e){say(e.message)}
+};
+
+function switchMode(next){
+ mode=next;
+ $("farmTab").classList.toggle("active",next==="farm");
+ $("arenaTab").classList.toggle("active",next==="arena");
+ $("scene").style.display=next==="farm"?"block":"none";
+ $("arena").style.display=next==="arena"?"block":"none";
+ $("bottom").style.display=next==="farm"?"block":"none";
+ if(next==="arena"){
+  resize();drawBattle();
  }
- showPanel(buildings[id]?.name||id,html);
 }
-async function farmAction(action,extra={}){
- try{
-  const r=await api("/api/farm",{action,...extra});
-  await load();
-  say(r.message||"Готово!");
-  if(selected)openObject(selected);
- }catch(e){say(e.message);}
-}
-async function upgrade(id){
- try{
-  const r=await api("/api/upgrade",{building_id:id});
-  await load();say(r.message||"Покращення розпочато!");
-  if(selected)openObject(selected);
- }catch(e){say(e.message);}
+$("farmTab").onclick=()=>switchMode("farm");
+$("arenaTab").onclick=()=>switchMode("arena");
+
+let battleState=null;
+let battlePhase=0;
+
+function updateBattle(){
+ if(!state)return;
+ battleState=state.battle;
+ if(battleState){
+  $("heroHpText").textContent=battleState.hero_hp;
+  $("enemyHpText").textContent=battleState.enemy_hp;
+  $("heroBar").style.width=battleState.hero_hp+"%";
+  $("enemyBar").style.width=(battleState.enemy_hp/(70+battleState.enemy_level*20)*100)+"%";
+ }else{
+  $("heroHpText").textContent="100";
+  $("enemyHpText").textContent="—";
+  $("heroBar").style.width="100%";
+  $("enemyBar").style.width="0%";
+ }
+ drawBattle();
 }
 
-function openBuild(){
- closePanel();
- drawBuildMenu();
- document.getElementById("buildScreen").style.display="block";
-}
-function closeBuild(){document.getElementById("buildScreen").style.display="none";}
-function drawBuildMenu(){
- const list=document.getElementById("buildList");
- list.innerHTML="";
- Object.entries(buildings).forEach(([id,b])=>{
-  if(id==="house"||owned(id))return;
-  const div=document.createElement("div");
-  div.className="build";
-  div.innerHTML=`<b>${b.name}</b><p class="muted">Ціна: ${b.cost} 🪙</p><button>Обрати</button>`;
-  div.querySelector("button").onclick=()=>{
-   placing={id,x:player.x,y:player.y};
-   closeBuild();
-   say("Торкнись місця, де побудувати споруду");
-  };
-  list.appendChild(div);
- });
- if(!list.children.length)list.innerHTML="<p>Нових споруд немає.</p>";
+function fighter(x,y,enemy=false){
+ const bob=Math.sin(battlePhase)*5;
+ bctx.save();
+ bctx.translate(x,y+bob);
+ if(enemy)bctx.scale(-1,1);
+
+ bctx.fillStyle="#11101b";
+ bctx.beginPath();bctx.ellipse(0,50,32,8,0,0,Math.PI*2);bctx.fill();
+
+ bctx.fillStyle=enemy?"#6b354c":"#344f8a";
+ bctx.beginPath();
+ bctx.moveTo(-23,5);bctx.lineTo(23,5);bctx.lineTo(28,43);
+ bctx.lineTo(-28,43);bctx.closePath();bctx.fill();
+
+ bctx.fillStyle=enemy?"#a44e5b":"#d8a276";
+ bctx.fillRect(-15,-27,30,34);
+
+ bctx.fillStyle=enemy?"#34202c":"#362a26";
+ bctx.beginPath();
+ bctx.moveTo(-18,-29);bctx.lineTo(-12,-48);bctx.lineTo(9,-44);
+ bctx.lineTo(20,-28);bctx.lineTo(12,-18);bctx.lineTo(-17,-20);
+ bctx.closePath();bctx.fill();
+
+ bctx.fillStyle="#f4e5c7";
+ bctx.fillRect(-9,-15,5,4);
+ bctx.fillRect(7,-15,5,4);
+
+ bctx.fillStyle=enemy?"#522b3a":"#b9c8df";
+ bctx.fillRect(-25,42,17,13);
+ bctx.fillRect(8,42,17,13);
+
+ bctx.strokeStyle=enemy?"#b96b78":"#c7d8e9";
+ bctx.lineWidth=7;
+ bctx.beginPath();bctx.moveTo(22,9);bctx.lineTo(42,-23);bctx.stroke();
+ bctx.strokeStyle="#e8d8a7";bctx.lineWidth=3;
+ bctx.beginPath();bctx.moveTo(42,-23);bctx.lineTo(53,-43);bctx.stroke();
+
+ bctx.restore();
 }
 
-function renderBattleInfo(){
- const p=data?.player||{},g=data?.game||{};
- const hp=Math.max(0,Number(g.player_hp??100));
- const ehp=Math.max(0,Number(g.enemy_hp??100));
- document.getElementById("battleInfo").innerHTML=`
- <div class="fighter">
-  <h3>🛡️ Твій герой · рівень ${p.level||1}</h3>
-  <div>❤️ ${hp}/100</div><div class="hp"><span style="width:${hp}%"></span></div>
- </div>
- <div class="fighter enemy">
-  <h3>👹 Супротивник</h3>
-  <div>❤️ ${ehp}/100</div><div class="hp"><span style="width:${ehp}%"></span></div>
-  <b>${g.status==="won"?"🏆 ПЕРЕМОГА":g.status==="lost"?"💀 ПОРАЗКА":"⚔️ БИТВА"}</b>
- </div>`;
-}
 function drawBattle(){
- const r=battleCanvas.getBoundingClientRect(),w=r.width,h=r.height;
- if(!w||!h)return;
- bc.clearRect(0,0,w,h);
- const sky=bc.createLinearGradient(0,0,0,h);
- sky.addColorStop(0,"#263e5b");sky.addColorStop(1,"#172335");
- bc.fillStyle=sky;bc.fillRect(0,0,w,h);
- bc.fillStyle="#334b43";bc.fillRect(0,h*.72,w,h*.28);
- bc.fillStyle="#293e4e";
- bc.beginPath();bc.moveTo(0,h*.72);bc.lineTo(w*.2,h*.28);bc.lineTo(w*.4,h*.72);bc.lineTo(w*.7,h*.2);bc.lineTo(w,h*.72);bc.fill();
- const bob=Math.sin(battleTime/260)*3;
- // Герой
- bc.save();bc.translate(w*.28,h*.7+bob);
- bc.fillStyle="#151e2c";bc.fillRect(-22,-8,44,48);
- bc.fillStyle="#396d99";bc.fillRect(-20,-45,40,39);
- bc.fillStyle="#e5b992";bc.fillRect(-16,-77,32,32);
- bc.fillStyle="#49382e";bc.fillRect(-18,-82,36,9);
- bc.fillStyle="#fff";bc.fillRect(-9,-65,5,5);bc.fillRect(5,-65,5,5);
- bc.fillStyle="#abbcc7";bc.fillRect(19,-45,7,60);
- bc.restore();
- // Враг
- bc.save();bc.translate(w*.73,h*.7-bob);
- bc.fillStyle="#161c27";bc.fillRect(-29,-12,58,52);
- bc.fillStyle="#91474a";bc.fillRect(-26,-56,52,44);
- bc.fillStyle="#c36b5d";bc.fillRect(-21,-89,42,35);
- bc.fillStyle="#e0d1a8";
- bc.beginPath();bc.moveTo(-17,-85);bc.lineTo(-36,-112);bc.lineTo(-8,-96);bc.moveTo(17,-85);bc.lineTo(36,-112);bc.lineTo(8,-96);bc.fill();
- bc.fillStyle="#fff";bc.fillRect(-11,-77,7,6);bc.fillRect(5,-77,7,6);
- bc.restore();
- bc.fillStyle="#fff";bc.textAlign="center";bc.font="bold 13px Arial";
- bc.fillText("ГЕРОЙ",w*.28,h*.94);bc.fillText("ВОРОГ",w*.73,h*.94);
+ if(!bctx||!battleCanvas.clientWidth)return;
+ const w=battleCanvas.clientWidth,h=battleCanvas.clientHeight;
+ bctx.clearRect(0,0,w,h);
+ const floor=h*.75;
+ const glow=bctx.createRadialGradient(w/2,h*.45,10,w/2,h*.45,w*.6);
+ glow.addColorStop(0,"#72536b");
+ glow.addColorStop(1,"#211d32");
+ bctx.fillStyle=glow;bctx.fillRect(0,0,w,h);
+ bctx.fillStyle="#322b42";
+ bctx.fillRect(0,floor,w,h-floor);
+ bctx.strokeStyle="#78617b";bctx.lineWidth=2;
+ for(let i=0;i<9;i++){
+  bctx.beginPath();bctx.moveTo(i*w/8,floor);bctx.lineTo(w/2+(i-4)*w*.13,h);bctx.stroke();
+ }
+ const scale=Math.min(w/420,h/360);
+ bctx.save();bctx.translate(w/2,h*.58);bctx.scale(scale,scale);
+ fighter(-105,0,false);
+ fighter(105,0,true);
+ bctx.restore();
+
+ if(attackEffect>0){
+  bctx.save();
+  bctx.strokeStyle="#f5d27c";
+  bctx.lineWidth=5;
+  bctx.beginPath();
+  bctx.arc(w/2,h*.55,50+attackEffect*5,-1,1);
+  bctx.stroke();
+  bctx.restore();
+ }
 }
-async function fight(move){
+
+async function battle(action){
  try{
-  const r=await api("/api/action",{move});
-  data=r.state||r;
-  document.getElementById("battleText").textContent=r.message||"";
-  await load();
- }catch(e){say(e.message);}
+  if(!state.battle){
+   if(action!=="start"){
+    await api("/api/v2/arena/start",{});
+    await load();
+   }
+   return;
+  }
+  const result=await api("/api/v2/arena/action",{action});
+  state=result.state;
+  battleState=state.battle;
+  attackEffect=5;
+  const effect=setInterval(()=>{
+   attackEffect--;
+   drawBattle();
+   if(attackEffect<=0)clearInterval(effect);
+  },45);
+  updateBattle();
+  renderStats();renderInventory();
+  if(result.status==="win")say("ПЕРЕМОГА! +50 монет · +30 XP");
+  if(result.status==="loss")say("Поразка. Спробуй ще раз.");
+ }catch(e){say(e.message)}
 }
-async function newFight(){
- try{
-  const r=await api("/api/new",{});
-  data=r.state||r;
-  document.getElementById("battleText").textContent=r.message||"Новий бій!";
-  await load();
- }catch(e){say(e.message);}
-}
-function showArena(){
- closePanel();closeBuild();
- document.getElementById("heading").textContent="⚔️ BATTLE ARENA";
- document.getElementById("controls").style.display="none";
- document.getElementById("arena").style.display="block";
- load();
- setTimeout(resize,100);
-}
-function showFarm(){
- document.getElementById("arena").style.display="none";
- document.getElementById("controls").style.display="grid";
- document.getElementById("heading").textContent="🌾 FARM WORLD";
- closePanel();
-}
-function arenaLoop(t){
- battleTime=t;
- if(document.getElementById("arena").style.display==="block")drawBattle();
+
+$("attack").onclick=()=>battle("attack");
+$("heavy").onclick=()=>battle("heavy");
+$("heal").onclick=()=>battle("heal");
+
+function arenaLoop(){
+ battlePhase+=.07;
+ drawBattle();
  requestAnimationFrame(arenaLoop);
 }
-requestAnimationFrame(arenaLoop);
+arenaLoop();
 
-setInterval(load,8000);
-load();
+async function init(){
+ await load();
+ resize();
+ setInterval(async()=>{
+  if(!state)return;
+  try{
+   state=await api("/api/v2/state");
+   renderStats();renderInventory();drawWorld();renderBuilds();updateBattle();
+  }catch(e){}
+ },10000);
+ setInterval(()=>{
+  if(mode==="farm")drawWorld();
+ },100);
+}
+init();
 </script>
 </body>
 </html>
