@@ -3,149 +3,166 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#182b36">
-<title>GAMER CLUB — NEW WORLD</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#101b36">
+<title>GAMER WORLD</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 *{box-sizing:border-box}
-:root{--gold:#f5c76b;--panel:#182b36;--line:#40545a;--text:#f3ead5}
-body{margin:0;background:#101c25;color:var(--text);font-family:Arial,sans-serif;overflow:hidden;touch-action:none}
-button{border:1px solid #687b73;background:#263f42;color:white;border-radius:9px;padding:10px;font-weight:bold;font-size:13px}
-button:active{transform:scale(.96);background:#49665b}
-#app{height:100dvh;display:flex;flex-direction:column}
-header{height:49px;flex-shrink:0;background:#172b35;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-bottom:1px solid #53645c}
-.logo{font-weight:900;color:var(--gold);letter-spacing:1px}
-#stats{font-size:11px;color:#e8dfc9}
-nav{display:flex;gap:6px;padding:7px;background:#172b35}
-nav button{flex:1}
-nav button.active{background:#9b7135;border-color:#f5c76b;color:#fff}
-#scene{position:relative;flex:1;min-height:0;background:#263e36;overflow:hidden}
-canvas{display:block;width:100%;height:100%;touch-action:none}
-#hud{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;pointer-events:none}
-.hudbox{background:#13251dcc;border:1px solid #71816b;border-radius:8px;padding:6px 9px;font-size:11px}
-#controls{position:absolute;bottom:12px;left:12px;display:grid;grid-template-columns:42px 42px 42px;grid-template-rows:42px 42px;gap:3px}
-#controls button{padding:0;font-size:18px;background:#172b35cc;touch-action:none}
-#controls .up{grid-column:2}
-#controls .left{grid-column:1;grid-row:2}
-#controls .down{grid-column:2;grid-row:2}
-#controls .right{grid-column:3;grid-row:2}
-#interact{position:absolute;right:13px;bottom:20px;width:74px;height:74px;border-radius:50%;background:#986d30;border:3px solid #f4d28c;font-size:12px}
-#message{position:absolute;top:50px;left:50%;transform:translateX(-50%);background:#14252beF;padding:9px 13px;border-radius:9px;font-size:12px;display:none;z-index:5;max-width:90%;text-align:center}
-#bottom{height:116px;flex-shrink:0;background:#172832;border-top:1px solid #465b5a;padding:7px;overflow:auto}
-#actions{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-#actions button{min-height:43px;font-size:11px}
-#inventory{font-size:11px;color:#d9d0b9;margin-top:7px;white-space:nowrap;overflow:auto}
-#arena{display:none;flex:1;min-height:0;position:relative;background:radial-gradient(ellipse at 50% 35%,#604b55,#211d32 65%,#101522)}
-#arenaCanvas{width:100%;height:100%;display:block}
-#battleHud{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:12px}
-.hpbox{width:46%;background:#171b2ddd;border:1px solid #a98a70;padding:8px;border-radius:9px;font-size:11px}
-.hpbar{height:9px;background:#482e37;border-radius:8px;margin-top:6px;overflow:hidden}
-.hpbar span{display:block;height:100%;background:#69c879;width:100%;transition:width .2s}
-#battleControls{position:absolute;bottom:12px;left:10px;right:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-#battleControls button{background:#523b53;border-color:#bca0b5;min-height:49px}
-#battleControls button:last-child{background:#986c36}
-#buildPanel{display:none;position:absolute;inset:12% 5% 12%;background:#172b35f5;border:1px solid #8b9479;border-radius:14px;padding:12px;z-index:8;overflow:auto}
-#buildPanel h3{margin:4px 0 12px;color:var(--gold)}
-.buildGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.buildGrid button{text-align:left;min-height:62px}
-#closeBuild{width:100%;margin-top:10px}
-@media(min-width:700px){#bottom{height:125px}#actions{max-width:800px;margin:auto}nav{justify-content:center}nav button{max-width:180px}}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101b36;color:#fff;font-family:Arial,sans-serif;touch-action:none}
+button{border:1px solid #6e8ac1;background:#263b68;color:white;border-radius:12px;font-weight:900;touch-action:none;user-select:none;-webkit-user-select:none}
+button:active{transform:scale(.94);background:#4669a5}
+#game{position:fixed;inset:0;overflow:hidden}
+#world{position:absolute;inset:0;width:100%;height:100%;display:block}
+#top{position:absolute;top:env(safe-area-inset-top,0px);left:0;right:0;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;pointer-events:none}
+#logo{font-size:15px;font-weight:1000;letter-spacing:1px;color:#ffe17b;text-shadow:0 2px 4px #000}
+#stats{font-size:11px;font-weight:bold;background:#101b36cc;border:1px solid #667fb0;border-radius:12px;padding:8px 10px}
+#levelName{position:absolute;top:65px;left:50%;transform:translateX(-50%);padding:7px 13px;background:#101b36b8;border:1px solid #7890bd;border-radius:20px;font-size:11px;font-weight:900;white-space:nowrap;pointer-events:none}
+#message{position:absolute;top:108px;left:50%;transform:translateX(-50%);max-width:90%;background:#111c35ed;border:1px solid #e6c66d;border-radius:12px;padding:10px 14px;text-align:center;font-size:12px;font-weight:bold;display:none;pointer-events:none}
+#progress{position:absolute;top:143px;left:50%;transform:translateX(-50%);width:150px;height:5px;border-radius:9px;background:#26375b;overflow:hidden;pointer-events:none}
+#progress span{display:block;width:0;height:100%;background:#ffd66d}
+#controls{position:absolute;left:13px;bottom:calc(20px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:52px 52px 52px;grid-template-rows:52px 52px;gap:5px}
+#controls button{font-size:20px;background:#142448d9;border:1px solid #8aa5d4;box-shadow:0 3px 9px #0007}
+#up{grid-column:2;grid-row:1}
+#left{grid-column:1;grid-row:2}
+#down{grid-column:2;grid-row:2}
+#right{grid-column:3;grid-row:2}
+#jump{position:absolute;right:20px;bottom:calc(32px + env(safe-area-inset-bottom,0px));width:88px;height:88px;border-radius:50%;background:linear-gradient(145deg,#f3b94f,#bd642c);border:4px solid #ffe39b;color:#24172b;font-size:15px;box-shadow:0 5px 15px #0008}
+#action{position:absolute;right:28px;bottom:calc(132px + env(safe-area-inset-bottom,0px));width:68px;height:48px;background:#315b85;border-color:#9ec7ed}
+#help{position:absolute;left:50%;bottom:calc(9px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);font-size:10px;color:#dce6ff;background:#101b36a8;padding:5px 9px;border-radius:10px;white-space:nowrap;pointer-events:none}
+#menu{position:absolute;inset:0;background:#0c1534dd;display:flex;align-items:center;justify-content:center;padding:22px;z-index:5}
+#menuCard{width:min(420px,100%);background:linear-gradient(155deg,#263e70,#172344);border:1px solid #829bd0;border-radius:22px;padding:24px 20px;text-align:center;box-shadow:0 15px 50px #0009}
+#menuCard h1{font-size:27px;color:#ffe17b;margin:0 0 7px}
+#menuCard p{font-size:13px;line-height:1.5;color:#e0e8ff}
+#start{width:100%;height:54px;margin-top:12px;background:linear-gradient(90deg,#e9a83e,#f5d36f);border:0;color:#251b27;font-size:16px}
+#loading{font-size:12px;color:#b8c9ef;margin-top:12px}
+#online{position:absolute;top:100px;right:10px;background:#101b36b8;border:1px solid #6078a8;border-radius:9px;padding:6px 8px;font-size:10px;pointer-events:none}
+#reset{position:absolute;top:60px;right:12px;width:35px;height:35px;border-radius:50%;background:#172747cc}
+@media(min-width:700px){
+ #controls{left:30px;bottom:30px}
+ #jump{right:35px;bottom:38px}
+ #action{right:45px;bottom:145px}
+}
 </style>
 </head>
 <body>
-<div id="app">
-<header>
-<div class="logo">⚔ GAMER CLUB</div>
-<div id="stats">Завантаження...</div>
-</header>
-<nav>
-<button id="farmTab" class="active">🌾 FARM WORLD</button>
-<button id="arenaTab">⚔ ARENA</button>
-</nav>
-<div id="scene">
+<div id="game">
 <canvas id="world"></canvas>
-<div id="hud">
-<div class="hudbox" id="worldInfo">НОВИЙ СВІТ</div>
-<div class="hudbox" id="levelInfo">LVL 1</div>
+
+<div id="top">
+ <div id="logo">🌍 GAMER WORLD</div>
+ <div id="stats">Завантаження...</div>
 </div>
+
+<div id="levelName">SKY PARKOUR · РІВЕНЬ 1</div>
 <div id="message"></div>
+<div id="progress"><span></span></div>
+<div id="online">Гравців поруч: 0</div>
+<button id="reset" aria-label="Повернутися">↻</button>
+
 <div id="controls">
-<button class="up" data-dir="up">▲</button>
-<button class="left" data-dir="left">◀</button>
-<button class="down" data-dir="down">▼</button>
-<button class="right" data-dir="right">▶</button>
+ <button id="up">▲</button>
+ <button id="left">◀</button>
+ <button id="down">▼</button>
+ <button id="right">▶</button>
 </div>
-<button id="interact">ДІЯ</button>
-<div id="buildPanel">
-<h3>🏗 Будівництво</h3>
-<div class="buildGrid" id="buildGrid"></div>
-<button id="closeBuild">ЗАКРИТИ</button>
-</div>
-</div>
-<div id="arena">
-<canvas id="arenaCanvas"></canvas>
-<div id="battleHud">
-<div class="hpbox">🛡 ГЕРОЙ <span id="heroHpText">100</span>/100<div class="hpbar"><span id="heroBar"></span></div></div>
-<div class="hpbox">👹 СУПЕРНИК <span id="enemyHpText">0</span><div class="hpbar"><span id="enemyBar"></span></div></div>
-</div>
-<div id="battleControls">
-<button id="attack">⚔ УДАР</button>
-<button id="heavy">💥 СИЛЬНИЙ</button>
-<button id="heal">💚 ЛІКУВАННЯ</button>
-</div>
-</div>
-<div id="bottom">
-<div id="actions">
-<button id="buildButton">🏗 Будувати</button>
-<button id="plantButton">🌱 Посадити</button>
-<button id="harvestButton">🌾 Зібрати</button>
-<button id="chickenButton">🐔 Курка</button>
-</div>
-<div id="inventory">Ресурси завантажуються...</div>
+
+<button id="action">ДІЯ</button>
+<button id="jump">СТРИБОК</button>
+<div id="help">РУХ: кнопки або WASD · СТРИБОК: кнопка або SPACE</div>
+
+<div id="menu">
+ <div id="menuCard">
+  <h1>GAMER WORLD</h1>
+  <p>Твій новий 3D-світ пригод!</p>
+  <p>Стрибай по платформах, збирай кристали, відкривай контрольні точки та дістанься фінішу.</p>
+  <button id="start">ГРАТИ</button>
+  <div id="loading">Підключення до ігрового світу...</div>
+ </div>
 </div>
 </div>
 
-<script>
-const API="https://gamer-club-2027-v2.vano2803krim.workers.dev";
-const tg=window.Telegram?.WebApp;
+<script type="module">
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
+
+const API = "https://gamer-club-2027-v2.vano2803krim.workers.dev";
+const tg = window.Telegram?.WebApp;
+
 tg?.ready();
 tg?.expand();
+tg?.disableVerticalSwipes?.();
 
-const $=id=>document.getElementById(id);
-const canvas=$("world"),ctx=canvas.getContext("2d");
-const battleCanvas=$("arenaCanvas"),bctx=battleCanvas.getContext("2d");
+const $ = id => document.getElementById(id);
+const canvas = $("world");
 
-let state=null;
-let mode="farm";
-let player={x:8,y:8};
-let camera={x:0,y:0};
-let moving={x:0,y:0};
-let selectedPlot=null;
-let selectedBuilding=null;
-let battleAnim=0;
-let attackEffect=0;
-let lastMove=0;
-let moveTimer=null;
+let renderer, scene, camera, clock;
+let player, playerParts = {};
+let state = null;
+let started = false;
+let gameReady = false;
+let grounded = false;
+let velocityY = 0;
+let jumpQueued = false;
+let lastSync = 0;
+let lastStateRefresh = 0;
+let messageTimer = null;
+let currentCheckpoint = 0;
+let crystals = [];
+let platforms = [];
+let otherPlayers = new Map();
+let move = {x:0,z:0};
+let keys = {};
+let walkTime = 0;
+let collected = new Set();
+let platformMeshes = [];
+let checkpointMeshes = [];
 
-const TILE=48;
-const MAP_W=40,MAP_H=30;
+const GRAVITY = 24;
+const JUMP_SPEED = 11.5;
+const WALK_SPEED = 7.2;
+const LEVEL_ID = "sky-parkour";
+
+const checkpointPositions = [
+ {x:0,y:1,z:0},
+ {x:5,y:2.1,z:-19},
+ {x:-3,y:4.0,z:-31},
+ {x:0,y:6.1,z:-49}
+];
+
+const platformData = [
+ {x:0,y:0,z:0,w:10,d:10,kind:"start"},
+ {x:-2,y:.7,z:-7,w:4.2,d:4.2},
+ {x:2,y:1.4,z:-13,w:4,d:4},
+ {x:5,y:2.1,z:-19,w:4.5,d:4.5,checkpoint:1},
+ {x:1,y:2.8,z:-25,w:4,d:4},
+ {x:-3,y:3.5,z:-31,w:4.5,d:4.5,checkpoint:2},
+ {x:0,y:4.2,z:-37,w:4,d:4},
+ {x:4,y:4.9,z:-43,w:4,d:4},
+ {x:0,y:5.6,z:-49,w:10,d:10,checkpoint:3,finish:true}
+];
 
 function authHeaders(){
  return {
   "Content-Type":"application/json",
-  "X-Telegram-Init-Data":tg?.initData||""
+  "X-Telegram-Init-Data":tg?.initData || ""
  };
 }
 
 async function api(path,data){
- const res=await fetch(API+path,{
-  method:data?"POST":"GET",
+ const response = await fetch(API+path,{
+  method:data ? "POST" : "GET",
   headers:authHeaders(),
-  body:data?JSON.stringify(data):undefined
+  body:data ? JSON.stringify(data) : undefined
  });
- const json=await res.json();
- if(!res.ok||json.error)throw new Error(json.error||"Помилка сервера");
+
+ let json;
+ try{json=await response.json()}
+ catch(e){throw new Error("Сервер повернув неправильну відповідь")}
+
+ if(!response.ok || json.error){
+  throw new Error(json.error || "Помилка сервера");
+ }
+
  return json;
 }
 
@@ -153,510 +170,800 @@ function say(text){
  const box=$("message");
  box.textContent=text;
  box.style.display="block";
- clearTimeout(box.timer);
- box.timer=setTimeout(()=>box.style.display="none",2200);
+ clearTimeout(messageTimer);
+ messageTimer=setTimeout(()=>box.style.display="none",2400);
 }
 
-async function load(){
- try{
-  state=await api("/api/v2/state");
-  player.x=state.world.x;
-  player.y=state.world.y;
-  renderStats();
-  renderInventory();
-  drawWorld();
-  renderBuilds();
-  updateBattle();
- }catch(e){say(e.message)}
-}
-
-function renderStats(){
- if(!state)return;
+function updateStats(){
+ if(!state?.player)return;
  const p=state.player;
- $("stats").textContent=`🪙 ${p.coins} | ⭐ LV ${p.level}`;
- $("levelInfo").textContent=`LVL ${p.level} · XP ${p.xp}`;
- $("worldInfo").textContent=`🌍 ЗЕМЛЯ ${state.world.land_level}`;
+ $("stats").textContent=`🪙 ${p.coins}  ·  ⭐ LV ${p.level}  ·  XP ${p.xp}`;
 }
 
-function renderInventory(){
- if(!state)return;
- const names={
-  wood:"🪵",stone:"🪨",wheat:"🌾",flour:"🥣",
-  bread:"🍞",milk:"🥛",eggs:"🥚",coins:"🪙"
- };
- $("inventory").textContent=state.inventory
- .map(i=>`${names[i.item]||i.item} ${i.amount}`).join("　");
+function updateProgress(){
+ const progress=Math.max(0,Math.min(100,(-player.position.z/49)*100));
+ $("progress").firstElementChild.style.width=progress+"%";
+}
+
+function init3D(){
+ scene=new THREE.Scene();
+ scene.background=new THREE.Color(0x82b9e9);
+ scene.fog=new THREE.Fog(0x82b9e9,45,115);
+
+ camera=new THREE.PerspectiveCamera(
+  65,
+  window.innerWidth/window.innerHeight,
+  .1,
+  300
+ );
+
+ renderer=new THREE.WebGLRenderer({
+  canvas,
+  antialias:true,
+  alpha:false,
+  powerPreference:"high-performance"
+ });
+
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+ renderer.setSize(window.innerWidth,window.innerHeight);
+ renderer.shadowMap.enabled=true;
+ renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.outputColorSpace=THREE.SRGBColorSpace;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;
+ renderer.toneMappingExposure=1.15;
+
+ clock=new THREE.Clock();
+
+ const hemi=new THREE.HemisphereLight(0xd9ecff,0x52613f,2.0);
+ scene.add(hemi);
+
+ const sun=new THREE.DirectionalLight(0xffedc4,2.5);
+ sun.position.set(-20,35,15);
+ sun.castShadow=true;
+ sun.shadow.mapSize.set(1024,1024);
+ sun.shadow.camera.left=-35;
+ sun.shadow.camera.right=35;
+ sun.shadow.camera.top=35;
+ sun.shadow.camera.bottom=-70;
+ scene.add(sun);
+
+ createSky();
+ createWorld();
+ createPlayer();
+ createCrystals();
+ createDecorations();
+
+ window.addEventListener("resize",resize);
+}
+
+function createSky(){
+ const sunBall=new THREE.Mesh(
+  new THREE.SphereGeometry(4,20,16),
+  new THREE.MeshBasicMaterial({color:0xffe8a0})
+ );
+ sunBall.position.set(-28,30,-65);
+ scene.add(sunBall);
+
+ const cloudMat=new THREE.MeshStandardMaterial({
+  color:0xffffff,
+  roughness:1
+ });
+
+ for(let i=0;i<18;i++){
+  const cloud=new THREE.Group();
+  const x=(Math.random()-.5)*100;
+  const y=12+Math.random()*25;
+  const z=-65+Math.random()*95;
+
+  for(let j=0;j<4;j++){
+   const puff=new THREE.Mesh(
+    new THREE.SphereGeometry(1.5+Math.random()*1.4,10,8),
+    cloudMat
+   );
+   puff.position.set(j*2.1-3,Math.random()*.7,Math.random()*.8);
+   cloud.add(puff);
+  }
+
+  cloud.position.set(x,y,z);
+  scene.add(cloud);
+ }
+}
+
+function makeMaterial(color,roughness=1){
+ return new THREE.MeshStandardMaterial({color,roughness});
+}
+
+function createWorld(){
+ const grass=makeMaterial(0x61a65d);
+ const dirt=makeMaterial(0x805c45);
+ const stone=makeMaterial(0x777f9b);
+ const gold=makeMaterial(0xe7c76d);
+ const dark=makeMaterial(0x3b4a69);
+
+ platformData.forEach((p,index)=>{
+  const group=new THREE.Group();
+
+  const top=new THREE.Mesh(
+   new THREE.BoxGeometry(p.w,.55,p.d),
+   p.finish?gold:(p.kind==="start"?grass:makeMaterial(index%2?0x64a8a0:0x6e9acb))
+  );
+  top.position.y=p.y;
+  top.castShadow=true;
+  top.receiveShadow=true;
+  group.add(top);
+
+  const base=new THREE.Mesh(
+   new THREE.BoxGeometry(p.w*.92,.8,p.d*.92),
+   dirt
+  );
+  base.position.y=p.y-.62;
+  base.castShadow=true;
+  base.receiveShadow=true;
+  group.add(base);
+
+  const underside=new THREE.Mesh(
+   new THREE.ConeGeometry(Math.max(p.w,p.d)*.42,2.2,5),
+   stone
+  );
+  underside.position.set(0,p.y-2,-.2);
+  underside.rotation.y=.3;
+  group.add(underside);
+
+  group.position.set(p.x,0,p.z);
+  scene.add(group);
+
+  platforms.push({
+   x:p.x,
+   z:p.z,
+   y:p.y+.275,
+   w:p.w,
+   d:p.d,
+   checkpoint:p.checkpoint,
+   finish:p.finish
+  });
+
+  platformMeshes.push(group);
+
+  if(p.checkpoint){
+   const flag=new THREE.Group();
+
+   const pole=new THREE.Mesh(
+    new THREE.CylinderGeometry(.07,.09,3,8),
+    dark
+   );
+   pole.position.y=p.y+1.75;
+   flag.add(pole);
+
+   const banner=new THREE.Mesh(
+    new THREE.BoxGeometry(1.1,.65,.08),
+    makeMaterial(p.finish?0xffd45f:0x43d6a0)
+   );
+   banner.position.set(.55,p.y+2.6,0);
+   flag.add(banner);
+
+   flag.position.set(p.x-p.w*.32,0,p.z);
+   scene.add(flag);
+   checkpointMeshes.push(flag);
+  }
+
+  if(p.finish){
+   const ring=new THREE.Mesh(
+    new THREE.TorusGeometry(2.1,.22,12,40),
+    new THREE.MeshStandardMaterial({
+     color:0xffdf68,
+     emissive:0x8c5a16,
+     emissiveIntensity:.6
+    })
+   );
+   ring.position.set(p.x,p.y+2.3,p.z);
+   scene.add(ring);
+
+   const light=new THREE.PointLight(0xffd76b,4,15);
+   light.position.set(p.x,p.y+2.3,p.z);
+   scene.add(light);
+  }
+ });
+
+ const water=new THREE.Mesh(
+  new THREE.PlaneGeometry(250,250),
+  new THREE.MeshBasicMaterial({color:0x426f9e})
+ );
+ water.rotation.x=-Math.PI/2;
+ water.position.set(0,-18,-25);
+ scene.add(water);
+}
+
+function createCharacter(){
+ const group=new THREE.Group();
+
+ const skin=makeMaterial(0xe5ad7b);
+ const shirt=makeMaterial(0x315db4);
+ const pants=makeMaterial(0x29344f);
+ const hair=makeMaterial(0x382c29);
+ const shoe=makeMaterial(0x202735);
+ const eye=makeMaterial(0x171c2b);
+
+ const torso=new THREE.Mesh(
+  new THREE.BoxGeometry(.72,.85,.42),
+  shirt
+ );
+ torso.position.y=1.22;
+ torso.castShadow=true;
+ group.add(torso);
+
+ const head=new THREE.Mesh(
+  new THREE.BoxGeometry(.57,.58,.55),
+  skin
+ );
+ head.position.y=1.96;
+ head.castShadow=true;
+ group.add(head);
+
+ const hairTop=new THREE.Mesh(
+  new THREE.BoxGeometry(.62,.2,.6),
+  hair
+ );
+ hairTop.position.y=2.34;
+ group.add(hairTop);
+
+ for(const x of [-.14,.14]){
+  const eyeMesh=new THREE.Mesh(
+   new THREE.BoxGeometry(.055,.07,.025),
+   eye
+  );
+  eyeMesh.position.set(x,2.0,.29);
+  group.add(eyeMesh);
+ }
+
+ const arms=[];
+ for(const side of [-1,1]){
+  const arm=new THREE.Mesh(
+   new THREE.BoxGeometry(.23,.72,.25),
+   shirt
+  );
+  arm.position.set(side*.49,1.2,0);
+  arm.castShadow=true;
+  group.add(arm);
+  arms.push(arm);
+ }
+
+ const legs=[];
+ for(const side of [-1,1]){
+  const leg=new THREE.Mesh(
+   new THREE.BoxGeometry(.27,.68,.3),
+   pants
+  );
+  leg.position.set(side*.19,.55,0);
+  leg.castShadow=true;
+  group.add(leg);
+  legs.push(leg);
+
+  const foot=new THREE.Mesh(
+   new THREE.BoxGeometry(.3,.18,.42),
+   shoe
+  );
+  foot.position.set(side*.19,.18,.06);
+  group.add(foot);
+ }
+
+ playerParts={torso,head,arms,legs};
+ return group;
+}
+
+function createPlayer(){
+ player=createCharacter();
+ player.position.set(0,.775,0);
+ scene.add(player);
+}
+
+function createCrystals(){
+ const positions=[
+  [-2,2.0,-7],
+  [2,2.7,-13],
+  [5,3.4,-19],
+  [1,4.1,-25],
+  [-3,4.8,-31],
+  [0,5.5,-37],
+  [4,6.2,-43],
+  [0,7.1,-49]
+ ];
+
+ positions.forEach((pos,index)=>{
+  const gem=new THREE.Mesh(
+   new THREE.OctahedronGeometry(.55,0),
+   new THREE.MeshStandardMaterial({
+    color:0x5de9ff,
+    emissive:0x087eaa,
+    emissiveIntensity:1.4,
+    metalness:.35,
+    roughness:.2
+   })
+  );
+
+  gem.position.set(pos[0],pos[1],pos[2]);
+  gem.userData={id:"crystal_"+index,baseY:pos[1]};
+  scene.add(gem);
+
+  const light=new THREE.PointLight(0x49dfff,1.3,5);
+  gem.add(light);
+
+  crystals.push(gem);
+ });
+}
+
+function createDecorations(){
+ const rockMat=makeMaterial(0x71809a);
+ const treeMat=makeMaterial(0x347a50);
+ const trunkMat=makeMaterial(0x694b39);
+
+ for(let i=0;i<24;i++){
+  const z=-Math.random()*60-2;
+  const x=(Math.random()-.5)*35;
+
+  const rock=new THREE.Mesh(
+   new THREE.DodecahedronGeometry(.5+Math.random()*.8,0),
+   rockMat
+  );
+  rock.position.set(x,-5+Math.random()*3,z);
+  rock.rotation.set(Math.random(),Math.random(),Math.random());
+  scene.add(rock);
+ }
+
+ for(const p of [platformData[0],platformData[3],platformData[5],platformData[8]]){
+  for(let i=0;i<3;i++){
+   const tree=new THREE.Group();
+
+   const trunk=new THREE.Mesh(
+    new THREE.CylinderGeometry(.13,.2,1.3,6),
+    trunkMat
+   );
+   trunk.position.y=.65;
+   tree.add(trunk);
+
+   const leaves=new THREE.Mesh(
+    new THREE.ConeGeometry(.8,2,7),
+    treeMat
+   );
+   leaves.position.y=2;
+   tree.add(leaves);
+
+   tree.position.set(
+    p.x+(Math.random()-.5)*p.w*.65,
+    p.y+.3,
+    p.z+(Math.random()-.5)*p.d*.65
+   );
+   tree.rotation.y=Math.random()*6;
+   scene.add(tree);
+  }
+ }
 }
 
 function resize(){
- const r=canvas.getBoundingClientRect();
- const d=Math.min(devicePixelRatio||1,2);
- canvas.width=Math.floor(r.width*d);
- canvas.height=Math.floor(r.height*d);
- ctx.setTransform(d,0,0,d,0,0);
-
- const b=battleCanvas.getBoundingClientRect();
- battleCanvas.width=Math.floor(b.width*d);
- battleCanvas.height=Math.floor(b.height*d);
- bctx.setTransform(d,0,0,d,0,0);
- drawWorld();
- drawBattle();
-}
-window.addEventListener("resize",resize);
-
-function hash(x,y){
- let n=Math.sin(x*127.1+y*311.7)*43758.5453;
- return n-Math.floor(n);
+ if(!renderer||!camera)return;
+ camera.aspect=window.innerWidth/window.innerHeight;
+ camera.updateProjectionMatrix();
+ renderer.setSize(window.innerWidth,window.innerHeight);
 }
 
-function tileColor(x,y){
- const n=hash(x,y);
- if((x<4||x>35||y<3||y>26)&&n>.28)return "#344b3d";
- if(n>.94)return "#526747";
- if(n>.85)return "#3e6043";
- return "#496b48";
+function respawn(){
+ const cp=checkpointPositions[currentCheckpoint]||checkpointPositions[0];
+ player.position.set(cp.x,cp.y,cp.z);
+ velocityY=0;
+ grounded=false;
+ say("Повернення до контрольної точки");
 }
 
-function drawTree(x,y,s=1){
- const px=x*TILE,py=y*TILE;
- ctx.fillStyle="#49352a";
- ctx.fillRect(px+18*s,py+25*s,10*s,22*s);
- ctx.fillStyle="#244b36";
- ctx.beginPath();ctx.arc(px+23*s,py+19*s,19*s,0,Math.PI*2);ctx.fill();
- ctx.fillStyle="#376b43";
- ctx.beginPath();ctx.arc(px+14*s,py+15*s,11*s,0,Math.PI*2);ctx.fill();
- ctx.fillStyle="#52794b";
- ctx.beginPath();ctx.arc(px+28*s,py+10*s,8*s,0,Math.PI*2);ctx.fill();
+function isOnPlatform(x,z,p){
+ return (
+  Math.abs(x-p.x)<=p.w/2-.15 &&
+  Math.abs(z-p.z)<=p.d/2-.15
+ );
 }
 
-function drawBuilding(b){
- const x=b.x*TILE,y=b.y*TILE;
- const ready=b.ready_at<=Date.now()/1000;
- const colors={
-  house:["#a56d42","#e2c18a"],
-  barn:["#9b493d","#e7d0a0"],
-  coop:["#c2a16b","#eee0b8"],
-  garden:["#527d45","#a4c56a"],
-  mill:["#80634a","#d2b27d"],
-  stable:["#75503d","#c9a47b"],
-  bakery:["#9a6740","#e6c28c"]
- };
- const c=colors[b.type]||colors.house;
- ctx.fillStyle="#26362c";
- ctx.fillRect(x-3,y+28,54,10);
- ctx.fillStyle=c[0];
- ctx.fillRect(x+3,y+9,42,32);
- ctx.fillStyle=c[1];
- ctx.beginPath();
- ctx.moveTo(x,y+12);ctx.lineTo(x+24,y-7);ctx.lineTo(x+49,y+12);ctx.closePath();ctx.fill();
- ctx.fillStyle="#533b2b";
- ctx.fillRect(x+18,y+23,12,18);
- ctx.fillStyle="#d9d0a0";
- ctx.fillRect(x+7,y+18,9,9);
- ctx.fillRect(x+34,y+18,9,9);
- if(!ready){
-  ctx.fillStyle="#1c2020";
-  ctx.fillRect(x+5,y-15,40,5);
-  ctx.fillStyle="#e5c46c";
-  const progress=Math.max(0,Math.min(1,(Date.now()/1000-b.started_at)/(b.ready_at-b.started_at||1)));
-  ctx.fillRect(x+5,y-15,40*progress,5);
- }
-}
+function checkPlatformCollision(previousY){
+ const nextY=player.position.y;
 
-function drawPlot(p){
- const x=p.x*TILE,y=p.y*TILE;
- ctx.fillStyle="#634c35";
- ctx.fillRect(x,y, TILE-2,TILE-2);
- ctx.strokeStyle="#95724c";
- ctx.lineWidth=2;
- for(let i=1;i<4;i++){
-  ctx.beginPath();ctx.moveTo(x+4,y+i*11);ctx.lineTo(x+TILE-6,y+i*11);ctx.stroke();
- }
- if(p.crop){
-  const ripe=p.ready_at<=Date.now()/1000;
-  for(let i=0;i<3;i++){
-   ctx.fillStyle=ripe?"#d9bd4d":"#78a84c";
-   ctx.fillRect(x+10+i*10,y+12+(i%2)*5,4,15);
-   ctx.fillStyle="#42713e";
-   ctx.fillRect(x+5+i*12,y+16,8,4);
-  }
- }
-}
+ for(const p of platforms){
+  if(!isOnPlatform(player.position.x,player.position.z,p))continue;
 
-function drawAnimal(a){
- const x=a.x*TILE,y=a.y*TILE;
- ctx.fillStyle="#1b2822";
- ctx.beginPath();ctx.ellipse(x+23,y+30,14,9,0,0,Math.PI*2);ctx.fill();
- ctx.fillStyle=a.type==="chicken"?"#f0dfb7":"#d5d0c3";
- ctx.beginPath();ctx.ellipse(x+22,y+25,12,9,0,0,Math.PI*2);ctx.fill();
- ctx.fillStyle="#f1c45c";
- ctx.beginPath();ctx.arc(x+32,y+20,6,0,Math.PI*2);ctx.fill();
- ctx.fillRect(x+34,y+21,7,3);
- ctx.fillStyle="#342b24";
- ctx.fillRect(x+18,y+35,3,8);
- ctx.fillRect(x+27,y+35,3,8);
-}
+  const top=p.y;
+  const crossed=previousY>=top-.08 && nextY<=top;
 
-function drawPlayer(x,y){
- const px=x*TILE,py=y*TILE;
- const bob=Math.sin(Date.now()/130)*2;
- ctx.fillStyle="#17221e";
- ctx.beginPath();ctx.ellipse(px+24,py+43,12,5,0,0,Math.PI*2);ctx.fill();
- ctx.fillStyle="#344a79";
- ctx.fillRect(px+13,py+24+bob,22,18);
- ctx.fillStyle="#d5a16f";
- ctx.fillRect(px+16,py+7+bob,16,17);
- ctx.fillStyle="#493426";
- ctx.fillRect(px+14,py+5+bob,19,6);
- ctx.fillStyle="#e9e0c7";
- ctx.fillRect(px+19,py+13+bob,3,3);
- ctx.fillRect(px+27,py+13+bob,3,3);
- ctx.fillStyle="#28394b";
- ctx.fillRect(px+14,py+40,8,7);
- ctx.fillRect(px+27,py+40,8,7);
-}
+  if(crossed || (grounded && Math.abs(nextY-top)<.12)){
+   player.position.y=top;
+   velocityY=0;
+   grounded=true;
 
-function drawWorld(){
- if(!state)return;
- const w=canvas.clientWidth,h=canvas.clientHeight;
- if(!w||!h)return;
- const scale=Math.min(w/(TILE*9),h/(TILE*7));
- const viewW=w/scale,viewH=h/scale;
- camera.x=player.x*TILE-viewW/2;
- camera.y=player.y*TILE-viewH/2;
- camera.x=Math.max(0,Math.min(MAP_W*TILE-viewW,camera.x));
- camera.y=Math.max(0,Math.min(MAP_H*TILE-viewH,camera.y));
-
- ctx.save();
- ctx.clearRect(0,0,w,h);
- ctx.scale(scale,scale);
- ctx.translate(-camera.x,-camera.y);
-
- const x0=Math.max(0,Math.floor(camera.x/TILE)-1);
- const y0=Math.max(0,Math.floor(camera.y/TILE)-1);
- const x1=Math.min(MAP_W,Math.ceil((camera.x+viewW)/TILE)+1);
- const y1=Math.min(MAP_H,Math.ceil((camera.y+viewH)/TILE)+1);
-
- for(let y=y0;y<y1;y++){
-  for(let x=x0;x<x1;x++){
-   ctx.fillStyle=tileColor(x,y);
-   ctx.fillRect(x*TILE,y*TILE,TILE,TILE);
-   if(hash(x+80,y+20)>.94)drawTree(x,y,.65);
-   if(hash(x+30,y+70)>.985){
-    ctx.fillStyle="#9aa08a";
-    ctx.fillRect(x*TILE+20,y*TILE+20,8,7);
+   if(p.checkpoint && p.checkpoint>currentCheckpoint){
+    currentCheckpoint=p.checkpoint;
+    saveCheckpoint(currentCheckpoint);
+    say("⭐ Контрольну точку збережено!");
    }
+
+   if(p.finish){
+    say("🏆 ФІНІШ! Ти пройшов перший рівень!");
+   }
+   return true;
   }
  }
 
- ctx.fillStyle="#4b806d";
- ctx.fillRect(0,0,MAP_W*TILE,3*TILE);
- ctx.fillStyle="#326b78";
- ctx.fillRect(0,0,MAP_W*TILE,2*TILE);
-
- state.plots.forEach(drawPlot);
- state.buildings.forEach(drawBuilding);
- state.animals.forEach(drawAnimal);
- drawPlayer(player.x,player.y);
-
- ctx.strokeStyle="#f3d18b";
- ctx.lineWidth=2;
- ctx.strokeRect(player.x*TILE+2,player.y*TILE+2,TILE-4,TILE-4);
- ctx.restore();
+ return false;
 }
 
-function renderBuilds(){
- const grid=$("buildGrid");
- grid.innerHTML="";
- for(const [type,b] of Object.entries(state.buildingTypes)){
-  if(type==="house")continue;
-  const button=document.createElement("button");
-  button.textContent=`🏠 ${b.name}\n🪙 ${b.cost}`;
-  button.onclick=()=>{
-   selectedBuilding=type;
-   $("buildPanel").style.display="none";
-   say(`Обери місце на мапі для: ${b.name}`);
-  };
-  grid.appendChild(button);
+async function saveCheckpoint(checkpoint){
+ try{
+  const result=await api("/api/game/checkpoint",{checkpoint});
+  if(result.state){
+   state=result.state;
+   updateStats();
+  }
+ }catch(e){
+  say(e.message);
  }
 }
 
-async function sendMove(){
- if(!moving.x&&!moving.y)return;
- const now=Date.now();
- if(now-lastMove<170)return;
- lastMove=now;
- const nx=Math.max(1,Math.min(38,player.x+moving.x*.55));
- const ny=Math.max(1,Math.min(28,player.y+moving.y*.55));
- player.x=nx;player.y=ny;
- drawWorld();
+function collectNearby(){
+ for(const gem of crystals){
+  if(!gem.visible)continue;
+
+  if(gem.position.distanceTo(player.position.clone().add(new THREE.Vector3(0,1.4,0)))<1.35){
+   gem.visible=false;
+   const id=gem.userData.id;
+   collected.add(id);
+
+   api("/api/game/collect",{crystal_id:id})
+    .then(result=>{
+     if(result.state){
+      state=result.state;
+      updateStats();
+     }
+     if(!result.already_collected){
+      say("💎 +5 монет · +10 XP");
+     }
+    })
+    .catch(error=>say(error.message));
+  }
+ }
+}
+
+function setCollected(){
+ for(const gem of crystals){
+  gem.visible=!collected.has(gem.userData.id);
+ }
+}
+
+function updateOtherPlayers(list){
+ const alive=new Set();
+
+ for(const data of list||[]){
+  const id=String(data.telegram_id);
+  alive.add(id);
+
+  if(!otherPlayers.has(id)){
+   const avatar=new THREE.Group();
+
+   const body=new THREE.Mesh(
+    new THREE.BoxGeometry(.7,1,.45),
+    makeMaterial(0xc66ce8)
+   );
+   body.position.y=1.1;
+   avatar.add(body);
+
+   const head=new THREE.Mesh(
+    new THREE.BoxGeometry(.55,.55,.55),
+    makeMaterial(0xe8b88c)
+   );
+   head.position.y=1.9;
+   avatar.add(head);
+
+   scene.add(avatar);
+   otherPlayers.set(id,avatar);
+  }
+
+  const avatar=otherPlayers.get(id);
+  const target=new THREE.Vector3(
+   Number(data.x)||0,
+   Number(data.y)||.5,
+   Number(data.z)||0
+  );
+
+  avatar.position.lerp(target,.35);
+ }
+ 
+ for(const [id,avatar] of otherPlayers){
+  if(!alive.has(id)){
+   scene.remove(avatar);
+   otherPlayers.delete(id);
+  }
+ }
+
+ $("online").textContent="Гравців поруч: "+otherPlayers.size;
+}
+
+async function refreshState(){
  try{
-  await api("/api/v2/move",{x:player.x,y:player.y});
+  state=await api("/api/game/state");
+  collected=new Set(state.collected||[]);
+  currentCheckpoint=Math.max(
+   0,
+   Math.min(3,Number(state.player?.checkpoint)||0)
+  );
+  setCollected();
+  updateStats();
+  updateOtherPlayers(state.online||[]);
+ }catch(e){
+  say(e.message);
+ }
+}
+
+async function syncPresence(){
+ if(!player)return;
+ try{
+  await api("/api/game/presence",{
+   x:player.position.x,
+   y:player.position.y,
+   z:player.position.z
+  });
  }catch(e){}
 }
 
-function startMove(x,y){
- moving={x,y};
- if(moveTimer)clearInterval(moveTimer);
- sendMove();
- moveTimer=setInterval(sendMove,180);
-}
-function stopMove(){
- moving={x:0,y:0};
- if(moveTimer)clearInterval(moveTimer);
- moveTimer=null;
-}
+function updateMovement(dt){
+ let x=0,z=0;
 
-document.querySelectorAll("[data-dir]").forEach(button=>{
- const dirs={
-  up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]
- };
- const [x,y]=dirs[button.dataset.dir];
- button.addEventListener("pointerdown",e=>{
-  e.preventDefault();
-  button.setPointerCapture(e.pointerId);
-  startMove(x,y);
- });
- button.addEventListener("pointerup",stopMove);
- button.addEventListener("pointercancel",stopMove);
- button.addEventListener("lostpointercapture",stopMove);
-});
+ if(keys["ArrowLeft"]||keys["a"]||keys["A"])x-=1;
+ if(keys["ArrowRight"]||keys["d"]||keys["D"])x+=1;
+ if(keys["ArrowUp"]||keys["w"]||keys["W"])z-=1;
+ if(keys["ArrowDown"]||keys["s"]||keys["S"])z+=1;
 
-canvas.addEventListener("pointerdown",async e=>{
- if(!state)return;
- const r=canvas.getBoundingClientRect();
- const scale=Math.min(r.width/(TILE*9),r.height/(TILE*7));
- const sx=(e.clientX-r.left)/scale+camera.x;
- const sy=(e.clientY-r.top)/scale+camera.y;
- const x=Math.floor(sx/TILE),y=Math.floor(sy/TILE);
+ x+=move.x;
+ z+=move.z;
 
- if(selectedBuilding){
-  try{
-   state=await api("/api/v2/build",{type:selectedBuilding,x,y});
-   selectedBuilding=null;
-   renderStats();renderInventory();renderBuilds();drawWorld();
-   say("Будівництво розпочато!");
-  }catch(err){say(err.message)}
-  return;
+ const length=Math.hypot(x,z);
+ if(length>1){x/=length;z/=length}
+
+ const previousY=player.position.y;
+ const wasGrounded=grounded;
+
+ player.position.x+=x*WALK_SPEED*dt;
+ player.position.z+=z*WALK_SPEED*dt;
+
+ player.position.x=Math.max(-18,Math.min(18,player.position.x));
+ player.position.z=Math.max(-62,Math.min(10,player.position.z));
+
+ if(jumpQueued && grounded){
+  velocityY=JUMP_SPEED;
+  grounded=false;
+ }
+ jumpQueued=false;
+
+ velocityY-=GRAVITY*dt;
+ player.position.y+=velocityY*dt;
+
+ grounded=false;
+ checkPlatformCollision(previousY);
+
+ if(player.position.y<-12){
+  respawn();
  }
 
- const plot=state.plots.find(p=>p.x===x&&p.y===y);
- if(plot){
-  selectedPlot=plot;
-  say(plot.crop?"Ділянка з урожаєм":"Вільна ділянка");
-  return;
- }
+ const moving=Math.abs(x)+Math.abs(z)>.05;
 
- const building=state.buildings.find(b=>Math.abs(b.x-x)<1&&Math.abs(b.y-y)<1);
- if(building){
-  say(`${state.buildingTypes[building.type]?.name||building.type} · рівень ${building.level}`);
- }
-});
-
-$("interact").onclick=async()=>{
- if(selectedPlot){
-  try{
-   if(selectedPlot.crop){
-    await api("/api/v2/farm",{action:"harvest",plot_id:selectedPlot.id});
-    say("Урожай зібрано!");
-   }else{
-    await api("/api/v2/farm",{action:"plant",crop:"wheat",plot_id:selectedPlot.id});
-    say("Пшеницю посаджено!");
-   }
-   selectedPlot=null;
-   await load();
-  }catch(e){say(e.message)}
-  return;
- }
- const near=state.buildings.find(b=>Math.hypot(b.x-player.x,b.y-player.y)<2);
- if(near){say(state.buildingTypes[near.type]?.name||near.type);return}
- say("Підійди ближче до об'єкта або обери ділянку");
-};
-
-$("buildButton").onclick=()=>{
- $("buildPanel").style.display="block";
-};
-$("closeBuild").onclick=()=>{
- $("buildPanel").style.display="none";
- selectedBuilding=null;
-};
-
-$("plantButton").onclick=()=>{
- const plot=state.plots.find(p=>!p.crop);
- if(!plot){say("Немає вільних ділянок");return}
- selectedPlot=plot;
- say("Натисни ДІЯ, щоб посадити пшеницю");
-};
-$("harvestButton").onclick=()=>{
- const plot=state.plots.find(p=>p.crop&&p.ready_at<=Date.now()/1000);
- if(!plot){say("Готового врожаю немає");return}
- selectedPlot=plot;
- $("interact").click();
-};
-$("chickenButton").onclick=async()=>{
- try{
-  state=await api("/api/v2/farm",{action:"buy_chicken"});
-  await load();say("Курку придбано!");
- }catch(e){say(e.message)}
-};
-
-function switchMode(next){
- mode=next;
- $("farmTab").classList.toggle("active",next==="farm");
- $("arenaTab").classList.toggle("active",next==="arena");
- $("scene").style.display=next==="farm"?"block":"none";
- $("arena").style.display=next==="arena"?"block":"none";
- $("bottom").style.display=next==="farm"?"block":"none";
- if(next==="arena"){
-  resize();drawBattle();
- }
-}
-$("farmTab").onclick=()=>switchMode("farm");
-$("arenaTab").onclick=()=>switchMode("arena");
-
-let battleState=null;
-let battlePhase=0;
-
-function updateBattle(){
- if(!state)return;
- battleState=state.battle;
- if(battleState){
-  $("heroHpText").textContent=battleState.hero_hp;
-  $("enemyHpText").textContent=battleState.enemy_hp;
-  $("heroBar").style.width=battleState.hero_hp+"%";
-  $("enemyBar").style.width=(battleState.enemy_hp/(70+battleState.enemy_level*20)*100)+"%";
+ if(moving){
+  walkTime+=dt*11;
+  player.rotation.y=Math.atan2(x,-z);
+  playerParts.legs[0].rotation.x=Math.sin(walkTime)*.65;
+  playerParts.legs[1].rotation.x=-Math.sin(walkTime)*.65;
+  playerParts.arms[0].rotation.x=-Math.sin(walkTime)*.4;
+  playerParts.arms[1].rotation.x=Math.sin(walkTime)*.4;
  }else{
-  $("heroHpText").textContent="100";
-  $("enemyHpText").textContent="—";
-  $("heroBar").style.width="100%";
-  $("enemyBar").style.width="0%";
+  playerParts.legs[0].rotation.x*=.8;
+  playerParts.legs[1].rotation.x*=.8;
+  playerParts.arms[0].rotation.x*=.8;
+  playerParts.arms[1].rotation.x*=.8;
  }
- drawBattle();
+
+ if(!wasGrounded && grounded){
+  player.scale.set(1.08,.92,1.08);
+ }else{
+  player.scale.lerp(new THREE.Vector3(1,1,1),Math.min(1,dt*8));
+ }
+
+ collectNearby();
+ updateProgress();
 }
 
-function fighter(x,y,enemy=false){
- const bob=Math.sin(battlePhase)*5;
- bctx.save();
- bctx.translate(x,y+bob);
- if(enemy)bctx.scale(-1,1);
+const cameraTarget=new THREE.Vector3();
+const desiredCamera=new THREE.Vector3();
 
- bctx.fillStyle="#11101b";
- bctx.beginPath();bctx.ellipse(0,50,32,8,0,0,Math.PI*2);bctx.fill();
+function updateCamera(dt){
+ desiredCamera.set(
+  player.position.x+8,
+  player.position.y+7,
+  player.position.z+11
+ );
 
- bctx.fillStyle=enemy?"#6b354c":"#344f8a";
- bctx.beginPath();
- bctx.moveTo(-23,5);bctx.lineTo(23,5);bctx.lineTo(28,43);
- bctx.lineTo(-28,43);bctx.closePath();bctx.fill();
+ camera.position.lerp(
+  desiredCamera,
+  Math.min(1,dt*3.8)
+ );
 
- bctx.fillStyle=enemy?"#a44e5b":"#d8a276";
- bctx.fillRect(-15,-27,30,34);
+ cameraTarget.set(
+  player.position.x,
+  player.position.y+1.1,
+  player.position.z-3
+ );
 
- bctx.fillStyle=enemy?"#34202c":"#362a26";
- bctx.beginPath();
- bctx.moveTo(-18,-29);bctx.lineTo(-12,-48);bctx.lineTo(9,-44);
- bctx.lineTo(20,-28);bctx.lineTo(12,-18);bctx.lineTo(-17,-20);
- bctx.closePath();bctx.fill();
-
- bctx.fillStyle="#f4e5c7";
- bctx.fillRect(-9,-15,5,4);
- bctx.fillRect(7,-15,5,4);
-
- bctx.fillStyle=enemy?"#522b3a":"#b9c8df";
- bctx.fillRect(-25,42,17,13);
- bctx.fillRect(8,42,17,13);
-
- bctx.strokeStyle=enemy?"#b96b78":"#c7d8e9";
- bctx.lineWidth=7;
- bctx.beginPath();bctx.moveTo(22,9);bctx.lineTo(42,-23);bctx.stroke();
- bctx.strokeStyle="#e8d8a7";bctx.lineWidth=3;
- bctx.beginPath();bctx.moveTo(42,-23);bctx.lineTo(53,-43);bctx.stroke();
-
- bctx.restore();
+ camera.lookAt(cameraTarget);
 }
 
-function drawBattle(){
- if(!bctx||!battleCanvas.clientWidth)return;
- const w=battleCanvas.clientWidth,h=battleCanvas.clientHeight;
- bctx.clearRect(0,0,w,h);
- const floor=h*.75;
- const glow=bctx.createRadialGradient(w/2,h*.45,10,w/2,h*.45,w*.6);
- glow.addColorStop(0,"#72536b");
- glow.addColorStop(1,"#211d32");
- bctx.fillStyle=glow;bctx.fillRect(0,0,w,h);
- bctx.fillStyle="#322b42";
- bctx.fillRect(0,floor,w,h-floor);
- bctx.strokeStyle="#78617b";bctx.lineWidth=2;
- for(let i=0;i<9;i++){
-  bctx.beginPath();bctx.moveTo(i*w/8,floor);bctx.lineTo(w/2+(i-4)*w*.13,h);bctx.stroke();
- }
- const scale=Math.min(w/420,h/360);
- bctx.save();bctx.translate(w/2,h*.58);bctx.scale(scale,scale);
- fighter(-105,0,false);
- fighter(105,0,true);
- bctx.restore();
+function animate(){
+ requestAnimationFrame(animate);
 
- if(attackEffect>0){
-  bctx.save();
-  bctx.strokeStyle="#f5d27c";
-  bctx.lineWidth=5;
-  bctx.beginPath();
-  bctx.arc(w/2,h*.55,50+attackEffect*5,-1,1);
-  bctx.stroke();
-  bctx.restore();
+ if(!renderer||!scene)return;
+
+ const dt=Math.min(clock.getDelta(),.04);
+ const elapsed=clock.elapsedTime;
+
+ crystals.forEach(gem=>{
+  if(gem.visible){
+   gem.rotation.y+=dt*1.8;
+   gem.position.y=gem.userData.baseY+Math.sin(elapsed*2.5+gem.position.z)*.18;
+  }
+ });
+
+ checkpointMeshes.forEach((flag,i)=>{
+  flag.rotation.y=Math.sin(elapsed*1.2+i)*.08;
+ });
+
+ if(started && gameReady){
+  updateMovement(dt);
+  updateCamera(dt);
+
+  const now=Date.now();
+
+  if(now-lastSync>1500){
+   lastSync=now;
+   syncPresence();
+  }
+
+  if(now-lastStateRefresh>5000){
+   lastStateRefresh=now;
+   refreshState();
+  }
+ }else if(player){
+  updateCamera(dt);
+ }
+
+ renderer.render(scene,camera);
+}
+
+function setMove(direction,active){
+ const dirs={
+  up:[0,-1],
+  down:[0,1],
+  left:[-1,0],
+  right:[1,0]
+ };
+
+ const value=dirs[direction];
+ if(!value)return;
+
+ if(active){
+  move={x:value[0],z:value[1]};
+ }else{
+  move={x:0,z:0};
  }
 }
 
-async function battle(action){
+["up","down","left","right"].forEach(direction=>{
+ const button=$(direction);
+
+ button.addEventListener("pointerdown",event=>{
+  event.preventDefault();
+  button.setPointerCapture(event.pointerId);
+  setMove(direction,true);
+ });
+
+ button.addEventListener("pointerup",()=>setMove(direction,false));
+ button.addEventListener("pointercancel",()=>setMove(direction,false));
+ button.addEventListener("lostpointercapture",()=>setMove(direction,false));
+});
+
+$("jump").addEventListener("pointerdown",event=>{
+ event.preventDefault();
+ jumpQueued=true;
+});
+
+window.addEventListener("keydown",event=>{
+ keys[event.key]=true;
+ if(event.code==="Space"){
+  event.preventDefault();
+  jumpQueued=true;
+ }
+});
+
+window.addEventListener("keyup",event=>{
+ keys[event.key]=false;
+});
+
+window.addEventListener("blur",()=>{
+ keys={};
+ move={x:0,z:0};
+});
+
+$("action").onclick=()=>{
+ if(!player)return;
+
+ const finish=platformData[8];
+ const distance=Math.hypot(
+  player.position.x-finish.x,
+  player.position.z-finish.z
+ );
+
+ if(distance<5){
+  say("🏆 Ти дістався фінішу!");
+ }else{
+  say("Збирай кристали та рухайся до фінішу!");
+ }
+};
+
+$("reset").onclick=()=>{
+ respawn();
+};
+
+async function startGame(){
+ if(!gameReady)return;
+
+ started=true;
+ $("menu").style.display="none";
+
+ const cp=checkpointPositions[currentCheckpoint]||checkpointPositions[0];
+ player.position.set(cp.x,cp.y,cp.z);
+
+ await syncPresence();
+ say("Ласкаво просимо до GAMER WORLD!");
+}
+
+$("start").onclick=startGame;
+
+async function boot(){
  try{
-  if(!state.battle){
-   if(action!=="start"){
-    await api("/api/v2/arena/start",{});
-    await load();
-   }
+  if(!tg?.initData){
+   $("loading").textContent="Відкрий гру через Telegram-бота.";
+   $("start").disabled=true;
    return;
   }
-  const result=await api("/api/v2/arena/action",{action});
-  state=result.state;
-  battleState=state.battle;
-  attackEffect=5;
-  const effect=setInterval(()=>{
-   attackEffect--;
-   drawBattle();
-   if(attackEffect<=0)clearInterval(effect);
-  },45);
-  updateBattle();
-  renderStats();renderInventory();
-  if(result.status==="win")say("ПЕРЕМОГА! +50 монет · +30 XP");
-  if(result.status==="loss")say("Поразка. Спробуй ще раз.");
- }catch(e){say(e.message)}
+
+  init3D();
+
+  state=await api("/api/game/state");
+
+  collected=new Set(state.collected||[]);
+  currentCheckpoint=Math.max(
+   0,
+   Math.min(3,Number(state.player?.checkpoint)||0)
+  );
+
+  setCollected();
+  updateStats();
+  updateOtherPlayers(state.online||[]);
+
+  const cp=checkpointPositions[currentCheckpoint]||checkpointPositions[0];
+  player.position.set(cp.x,cp.y,cp.z);
+
+  gameReady=true;
+  $("loading").textContent="Світ завантажено. Натискай ГРАТИ!";
+  $("start").disabled=false;
+
+  animate();
+ }catch(error){
+  $("loading").textContent=error.message;
+  $("start").disabled=true;
+ }
 }
 
-$("attack").onclick=()=>battle("attack");
-$("heavy").onclick=()=>battle("heavy");
-$("heal").onclick=()=>battle("heal");
-
-function arenaLoop(){
- battlePhase+=.07;
- drawBattle();
- requestAnimationFrame(arenaLoop);
-}
-arenaLoop();
-
-async function init(){
- await load();
- resize();
- setInterval(async()=>{
-  if(!state)return;
-  try{
-   state=await api("/api/v2/state");
-   renderStats();renderInventory();drawWorld();renderBuilds();updateBattle();
-  }catch(e){}
- },10000);
- setInterval(()=>{
-  if(mode==="farm")drawWorld();
- },100);
-}
-init();
+$("start").disabled=true;
+boot();
 </script>
 </body>
 </html>
