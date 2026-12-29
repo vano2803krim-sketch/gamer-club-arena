@@ -76,13 +76,8 @@ button:disabled{opacity:.4}
 
     <button id="start" disabled>ЗАВАНТАЖЕННЯ...</button>
 
-    <button class="menuBtn" id="createRoom" disabled>
-      🏁 СТВОРИТИ КІМНАТУ
-    </button>
-
-    <button class="menuBtn" id="joinToggle" disabled>
-      👥 ПРИЄДНАТИСЯ ДО ДРУЗІВ
-    </button>
+    <button class="menuBtn" id="createRoom" disabled>🏁 СТВОРИТИ КІМНАТУ</button>
+    <button class="menuBtn" id="joinToggle" disabled>👥 ПРИЄДНАТИСЯ ДО ДРУЗІВ</button>
 
     <div id="joinBox" style="display:none">
       <input id="roomInput" maxlength="12" placeholder="КОД КІМНАТИ">
@@ -93,22 +88,10 @@ button:disabled{opacity:.4}
       <div style="text-align:center;font-weight:bold">ТВОЯ КІМНАТА</div>
       <div id="roomCode">------</div>
       <div id="roomPlayers">Очікування гравців...</div>
-
-      <button class="menuBtn" id="copyInvite">
-        📨 СКОПІЮВАТИ ЗАПРОШЕННЯ
-      </button>
-
-      <button class="menuBtn" id="shareInvite">
-        📤 ЗАПРОСИТИ ДРУЗІВ
-      </button>
-
-      <button class="menuBtn" id="startRace">
-        ПОЧАТИ ГОНКУ
-      </button>
-
-      <button class="menuBtn" id="leaveRoom">
-        ВИЙТИ З КІМНАТИ
-      </button>
+      <button class="menuBtn" id="copyInvite">📨 СКОПІЮВАТИ ЗАПРОШЕННЯ</button>
+      <button class="menuBtn" id="shareInvite">📤 ЗАПРОСИТИ ДРУЗІВ</button>
+      <button class="menuBtn" id="startRace">ПОЧАТИ ГОНКУ</button>
+      <button class="menuBtn" id="leaveRoom">ВИЙТИ З КІМНАТИ</button>
     </div>
 
     <div id="loading">Підключення до ігрового світу...</div>
@@ -136,6 +119,8 @@ const $ = id => document.getElementById(id);
 
 let THREE;
 let renderer,scene,camera,clock,player;
+let camTarget,camDesired;
+
 let state = null;
 let gameReady = false;
 let started = false;
@@ -278,6 +263,10 @@ function init3D() {
   renderer.toneMappingExposure = 1.12;
 
   clock = new THREE.Clock();
+
+  // Вектори створюються тільки після завантаження Three.js.
+  camTarget = new THREE.Vector3();
+  camDesired = new THREE.Vector3();
 
   scene.add(new THREE.HemisphereLight(
     0xd9ecff,
@@ -655,7 +644,6 @@ function buildHammers(level) {
   const length = 85+Math.min(level*9,100);
   courseLength = length;
 
-  // Суцільна підлога — персонаж більше не провалюється.
   const floor = new THREE.Mesh(
     new THREE.BoxGeometry(13,.7,length),
     mat(0x536b87)
@@ -815,7 +803,6 @@ function buildLevel(level,mode="parkour") {
   currentCheckpoint = 0;
   collected = new Set();
 
-  // Раніше зібрані кристали не показуються повторно.
   if (gameMode === "parkour") {
     const old = new Set(state?.collected || []);
 
@@ -984,7 +971,6 @@ async function finishLevel() {
   say("🏆 ФІНІШ! Зберігаю результат...");
 
   try {
-    // Зберігаємо проходження для всіх режимів.
     const result = await api("/api/game/complete",{
       level:currentLevel,
       time_ms:elapsed,
@@ -1181,9 +1167,6 @@ function updateMovement(dt) {
   }
 }
 
-const camTarget = new THREE.Vector3();
-const camDesired = new THREE.Vector3();
-
 function updateCamera(dt) {
   camDesired.set(
     player.position.x+8,
@@ -1314,10 +1297,7 @@ async function createRaceRoom() {
 function showRoomPanel() {
   $("roomPanel").style.display = "block";
   $("roomCode").textContent = roomId;
-
-  $("roomPlayers").textContent =
-    "Очікування гравців...";
-
+  $("roomPlayers").textContent = "Очікування гравців...";
   $("createRoom").style.display = "none";
   $("joinToggle").style.display = "none";
   $("joinBox").style.display = "none";
@@ -1602,7 +1582,6 @@ function animate() {
 
     const t = Date.now();
 
-    // Оновлюємо кімнату навіть до старту гонки.
     if (roomId && t-lastRefresh>1800) {
       lastRefresh = t;
       pollRoom();
@@ -1786,8 +1765,6 @@ async function boot() {
     $("loading").textContent =
       "Завантаження 3D-двигуна...";
 
-    // Динамічний імпорт: якщо CDN недоступний,
-    // користувач побачить зрозумілу помилку.
     const module = await import(
       "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
     );
