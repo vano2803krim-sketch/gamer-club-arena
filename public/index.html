@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="uk">
 <head>
@@ -33,7 +32,7 @@ button:disabled{opacity:.4}
 #menuCard h1{font-size:27px;color:#ffe17b;margin:0 0 7px}
 #menuCard p{font-size:13px;line-height:1.45;color:#e0e8ff}
 #start{width:100%;height:52px;margin-top:8px;background:linear-gradient(90deg,#e9a83e,#f5d36f);border:0;color:#251b27;font-size:16px}
-#loading{font-size:12px;color:#b8c9ef;margin-top:10px}
+#loading{font-size:12px;color:#b8c9ef;margin-top:10px;line-height:1.5}
 .menuBtn{width:100%;margin-top:8px;background:#315b85;border-color:#9ec7ed}
 #modeSelect{width:100%;margin-top:10px;background:#101b36;border-color:#829bd0}
 #roomPanel{display:none;margin-top:12px;padding:12px;background:#101b3688;border:1px solid #829bd0;border-radius:12px;text-align:left}
@@ -48,542 +47,1806 @@ button:disabled{opacity:.4}
 <body>
 <div id="game">
 <canvas id="world"></canvas>
-<div id="top"><div id="logo">🌍 GAMER WORLD</div><div id="stats">Завантаження...</div></div>
+
+<div id="top">
+  <div id="logo">🌍 GAMER WORLD</div>
+  <div id="stats">Завантаження...</div>
+</div>
+
 <div id="levelName">GAMER WORLD</div>
 <div id="message"></div>
 <div id="progress"><span></span></div>
 <div id="online">Гравців поруч: 0</div>
+
 <div id="joystick"><div id="stick"></div></div>
 <button id="action">ДІЯ</button>
 <button id="jump">СТРИБОК</button>
 <div id="help">РУХ: джойстик · СТРИБОК: кнопка</div>
 
 <div id="menu">
-<div id="menuCard">
-<h1>GAMER WORLD</h1>
-<p>Три режими. Нові випробування. Змагання з друзями.</p>
-<button id="start" disabled>ЗАВАНТАЖЕННЯ...</button>
-<select id="modeSelect">
-<option value="parkour">🟦 Паркур — стрибай по плитках</option>
-<option value="hammers">🔨 Молоти — ухиляйся від ударів</option>
-<option value="fruit">🍎 Фрукти — збирай корисні</option>
-</select>
-<button class="menuBtn" id="createRoom" disabled>🏁 СТВОРИТИ КІМНАТУ</button>
-<button class="menuBtn" id="joinToggle" disabled>👥 ПРИЄДНАТИСЯ ДО ДРУЗІВ</button>
-<div id="joinBox" style="display:none">
-<input id="roomInput" maxlength="12" placeholder="КОД КІМНАТИ">
-<button class="menuBtn" id="joinRoom">ПРИЄДНАТИСЯ</button>
-</div>
-<div id="roomPanel">
-<div style="text-align:center;font-weight:bold">ТВОЯ КІМНАТА</div>
-<div id="roomCode">------</div>
-<div id="roomPlayers">Очікування гравців...</div>
-<button class="menuBtn" id="copyInvite">📨 СКОПІЮВАТИ ЗАПРОШЕННЯ</button>
-<button class="menuBtn" id="shareInvite">📤 ЗАПРОСИТИ ДРУЗІВ</button>
-<button class="menuBtn" id="startRace">ПОЧАТИ ГОНКУ</button>
-<button class="menuBtn" id="leaveRoom">ВИЙТИ З КІМНАТИ</button>
-</div>
-<div id="loading">Підключення до ігрового світу...</div>
-</div>
+  <div id="menuCard">
+    <h1>GAMER WORLD</h1>
+    <p>Три режими. Нові випробування. Змагання з друзями.</p>
+
+    <select id="modeSelect">
+      <option value="parkour">🟦 Паркур — стрибай по плитках</option>
+      <option value="hammers">🔨 Молоти — ухиляйся від ударів</option>
+      <option value="fruit">🍎 Фрукти — збирай корисні</option>
+    </select>
+
+    <button id="start" disabled>ЗАВАНТАЖЕННЯ...</button>
+
+    <button class="menuBtn" id="createRoom" disabled>
+      🏁 СТВОРИТИ КІМНАТУ
+    </button>
+
+    <button class="menuBtn" id="joinToggle" disabled>
+      👥 ПРИЄДНАТИСЯ ДО ДРУЗІВ
+    </button>
+
+    <div id="joinBox" style="display:none">
+      <input id="roomInput" maxlength="12" placeholder="КОД КІМНАТИ">
+      <button class="menuBtn" id="joinRoom">ПРИЄДНАТИСЯ</button>
+    </div>
+
+    <div id="roomPanel">
+      <div style="text-align:center;font-weight:bold">ТВОЯ КІМНАТА</div>
+      <div id="roomCode">------</div>
+      <div id="roomPlayers">Очікування гравців...</div>
+
+      <button class="menuBtn" id="copyInvite">
+        📨 СКОПІЮВАТИ ЗАПРОШЕННЯ
+      </button>
+
+      <button class="menuBtn" id="shareInvite">
+        📤 ЗАПРОСИТИ ДРУЗІВ
+      </button>
+
+      <button class="menuBtn" id="startRace">
+        ПОЧАТИ ГОНКУ
+      </button>
+
+      <button class="menuBtn" id="leaveRoom">
+        ВИЙТИ З КІМНАТИ
+      </button>
+    </div>
+
+    <div id="loading">Підключення до ігрового світу...</div>
+  </div>
 </div>
 
 <div id="results">
-<div id="resultsCard">
-<h2 style="color:#ffe17b">🏆 РЕЗУЛЬТАТИ</h2>
-<div id="resultsList"></div>
-<button class="menuBtn" id="resultContinue">ПРОДОВЖИТИ</button>
-</div>
+  <div id="resultsCard">
+    <h2 style="color:#ffe17b">🏆 РЕЗУЛЬТАТИ</h2>
+    <div id="resultsList"></div>
+    <button class="menuBtn" id="resultContinue">ПРОДОВЖИТИ</button>
+  </div>
 </div>
 </div>
 
 <script type="module">
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
+const API = "https://gamer-club-2027-v2.vano2803krim.workers.dev";
 
-const API="https://gamer-club-2027-v2.vano2803krim.workers.dev";
-const tg=window.Telegram?.WebApp;
-tg?.ready();tg?.expand();tg?.disableVerticalSwipes?.();
+const tg = window.Telegram?.WebApp;
+tg?.ready();
+tg?.expand();
+tg?.disableVerticalSwipes?.();
 
-const $=id=>document.getElementById(id);
+const $ = id => document.getElementById(id);
+
+let THREE;
 let renderer,scene,camera,clock,player;
-let state=null,gameReady=false,started=false,grounded=false;
-let velocityY=0,jumpQueued=false,lastSync=0,lastRefresh=0;
-let currentLevel=1,currentCheckpoint=0,levelStartedAt=0;
-let platforms=[],crystals=[],otherPlayers=new Map(),hazards=[],fruitItems=[];
-let collected=new Set(),move={x:0,z:0},keys={},walkTime=0;
-let joystickPointer=null,roomId=null,roomInfo=null;
-let raceStarted=false,raceFinished=false,levelFinishing=false,finishSubmitted=false;
-let messageTimer=null,gameMode="parkour",modeScore=0;
-let finishPosition={x:0,y:0,z:-50};
-let checkpoints=[];
-const GRAVITY=24,JUMP_SPEED=11.5,WALK_SPEED=7.2,SUPPORT=.38;
+let state = null;
+let gameReady = false;
+let started = false;
+let grounded = false;
+let velocityY = 0;
+let jumpQueued = false;
 
-function headers(){return{"Content-Type":"application/json","X-Telegram-Init-Data":tg?.initData||""}}
+let lastSync = 0;
+let lastRefresh = 0;
+let currentLevel = 1;
+let currentCheckpoint = 0;
+let levelStartedAt = 0;
 
-async function api(path,data){
- const r=await fetch(API+path,{method:data?"POST":"GET",headers:headers(),body:data?JSON.stringify(data):undefined});
- let j;
- try{j=await r.json()}catch(e){throw new Error("Сервер повернув неправильну відповідь")}
- if(!r.ok||j.error)throw new Error(j.error||"Помилка сервера");
- return j;
+let platforms = [];
+let crystals = [];
+let otherPlayers = new Map();
+let hazards = [];
+let fruitItems = [];
+let checkpoints = [];
+
+let collected = new Set();
+let move = {x:0,z:0};
+let keys = {};
+let walkTime = 0;
+let joystickPointer = null;
+
+let roomId = null;
+let roomInfo = null;
+let raceStarted = false;
+let raceFinished = false;
+let levelFinishing = false;
+let finishSubmitted = false;
+
+let messageTimer = null;
+let gameMode = "parkour";
+let modeScore = 0;
+let courseLength = 80;
+let lastHit = 0;
+
+let finishPosition = {x:0,y:0,z:-50};
+
+const GRAVITY = 24;
+const JUMP_SPEED = 11.5;
+const WALK_SPEED = 7.2;
+const SUPPORT = .38;
+
+function headers() {
+  return {
+    "Content-Type":"application/json",
+    "X-Telegram-Init-Data":tg?.initData || ""
+  };
 }
 
-function say(t){
- const b=$("message");b.textContent=t;b.style.display="block";
- clearTimeout(messageTimer);messageTimer=setTimeout(()=>b.style.display="none",2800);
-}
-function mat(c,roughness=.85){return new THREE.MeshStandardMaterial({color:c,roughness})}
-function seededRandom(seed){
- let s=seed>>>0;
- return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296};
-}
-function updateStats(){
- const p=state?.player;if(p)$("stats").textContent=`🪙 ${p.coins} · ⭐ LV ${p.level} · XP ${p.xp}`;
-}
-function init3D(){
- scene=new THREE.Scene();scene.background=new THREE.Color(0x82b9e9);
- scene.fog=new THREE.Fog(0x82b9e9,65,155);
- camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,350);
- renderer=new THREE.WebGLRenderer({canvas:$("world"),antialias:true,powerPreference:"high-performance"});
- renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
- renderer.setSize(innerWidth,innerHeight);
- renderer.outputColorSpace=THREE.SRGBColorSpace;
- renderer.toneMapping=THREE.ACESFilmicToneMapping;
- renderer.toneMappingExposure=1.12;
- clock=new THREE.Clock();
- scene.add(new THREE.HemisphereLight(0xd9ecff,0x52613f,2));
- const sun=new THREE.DirectionalLight(0xffedc4,2.2);
- sun.position.set(-20,35,15);sun.castShadow=true;scene.add(sun);
- createSky();createPlayer();addEventListener("resize",resize);
-}
-function createSky(){
- const sun=new THREE.Mesh(new THREE.SphereGeometry(4,18,14),new THREE.MeshBasicMaterial({color:0xffe8a0}));
- sun.position.set(-28,30,-75);scene.add(sun);
- const cloudMat=mat(0xffffff);
- for(let i=0;i<13;i++){
-  const cloud=new THREE.Group();
-  for(let j=0;j<4;j++){
-   const puff=new THREE.Mesh(new THREE.SphereGeometry(1.5,9,7),cloudMat);
-   puff.position.set(j*2-3,Math.random()*.5,Math.random());cloud.add(puff);
+async function api(path,data) {
+  const r = await fetch(API + path,{
+    method:data ? "POST" : "GET",
+    headers:headers(),
+    body:data ? JSON.stringify(data) : undefined
+  });
+
+  let j;
+
+  try {
+    j = await r.json();
+  } catch(e) {
+    throw new Error("Сервер повернув неправильну відповідь");
   }
-  cloud.position.set((Math.random()-.5)*100,17+Math.random()*20,-40-Math.random()*130);
-  scene.add(cloud);
- }
-}
-function createPlayer(){
- player=new THREE.Group();
- const shirt=mat(0x315db4),skin=mat(0xe5ad7b),pants=mat(0x29344f),hair=mat(0x382c29);
- const torso=new THREE.Mesh(new THREE.BoxGeometry(.72,.85,.42),shirt);torso.position.y=1.22;player.add(torso);
- const head=new THREE.Mesh(new THREE.BoxGeometry(.57,.58,.55),skin);head.position.y=1.96;player.add(head);
- const cap=new THREE.Mesh(new THREE.BoxGeometry(.62,.2,.6),hair);cap.position.y=2.34;player.add(cap);
- for(const x of [-.14,.14]){
-  const eye=new THREE.Mesh(new THREE.BoxGeometry(.055,.07,.025),mat(0x111827));
-  eye.position.set(x,2,.29);player.add(eye);
- }
- const arms=[],legs=[];
- for(const side of [-1,1]){
-  const arm=new THREE.Mesh(new THREE.BoxGeometry(.23,.72,.25),shirt);
-  arm.position.set(side*.49,1.2,0);player.add(arm);arms.push(arm);
-  const leg=new THREE.Mesh(new THREE.BoxGeometry(.27,.68,.3),pants);
-  leg.position.set(side*.19,.55,0);player.add(leg);legs.push(leg);
-  const hand=new THREE.Mesh(new THREE.SphereGeometry(.14,8,8),skin);
-  hand.position.set(side*.49,.82,0);player.add(hand);
-  const foot=new THREE.Mesh(new THREE.BoxGeometry(.3,.18,.42),mat(0x202735));
-  foot.position.set(side*.19,.18,.06);player.add(foot);
- }
- player.userData={arms,legs};scene.add(player);
-}
-function clearCourse(){
- const old=scene.getObjectByName("courseRoot");
- if(old){scene.remove(old);old.traverse(o=>{if(o.geometry)o.geometry.dispose()})}
- platforms=[];crystals=[];hazards=[];fruitItems=[];checkpoints=[];
- for(const [id,obj] of otherPlayers){scene.remove(obj)}
- otherPlayers.clear();
-}
-function addPlatform(root,p,index){
- const group=new THREE.Group();
- const top=new THREE.Mesh(new THREE.BoxGeometry(p.w,.55,p.d),mat(p.finish?0xe7c76d:p.start?0x61a65d:(index%2?0x64a8a0:0x6e9acb)));
- top.position.y=p.y;top.castShadow=true;group.add(top);
- const base=new THREE.Mesh(new THREE.BoxGeometry(p.w*.92,.8,p.d*.92),mat(0x805c45));
- base.position.y=p.y-.62;group.add(base);
- group.position.set(p.x,0,p.z);root.add(group);
- platforms.push({x:p.x,z:p.z,y:p.y+.275,w:p.w,d:p.d,checkpoint:p.checkpoint||0,finish:!!p.finish});
- if(p.checkpoint){
-  checkpoints.push({x:p.x,y:p.y+.275,z:p.z});
-  const pole=new THREE.Mesh(new THREE.CylinderGeometry(.07,.09,3,8),mat(0x3b4a69));
-  pole.position.set(p.x-p.w*.32,p.y+1.75,p.z);root.add(pole);
-  const flag=new THREE.Mesh(new THREE.BoxGeometry(1.1,.65,.08),mat(0x43d6a0));
-  flag.position.set(p.x-p.w*.32+.55,p.y+2.6,p.z);root.add(flag);
- }
- if(p.finish){
-  const ring=new THREE.Mesh(new THREE.TorusGeometry(2.1,.22,12,36),mat(0xffdf68));
-  ring.position.set(p.x,p.y+2.3,p.z);root.add(ring);
- }
-}
-function buildParkour(level){
- const rand=seededRandom(level*9187+71),difficulty=Math.min(level-1,30);
- const count=Math.min(10+level*2,42);let x=0,z=0,y=0;
- const root=new THREE.Group();root.name="courseRoot";scene.add(root);
- addPlatform(root,{x:0,y:0,z:0,w:10,d:10,start:true},0);
- for(let i=1;i<count;i++){
-  const gap=5.1+Math.min(difficulty*.22,4)+rand()*1.2;
-  z-=gap;x+=((rand()-.5)*2)*(1.7+difficulty*.09);x=Math.max(-8,Math.min(8,x));
-  y=Math.max(0,Math.min(11+difficulty*.35,y+(rand()-.5)*.5+.32));
-  const w=Math.max(1.9,4.2-difficulty*.075+rand()*.5);
-  const d=Math.max(2,4.2-difficulty*.07+rand()*.5);
-  const cp=i%5===0;
-  addPlatform(root,{x,y,z,w,d,checkpoint:cp?i/5:0},i);
-  if(cp)checkpoints.push({x,y:y+.275,z});
-  if(i%2===0){
-   const g={x,y:y+1.25,z,id:"crystal_"+i};
-   const mesh=new THREE.Mesh(new THREE.OctahedronGeometry(.48),new THREE.MeshStandardMaterial({color:0x5de9ff,emissive:0x087eaa,emissiveIntensity:1.3}));
-   mesh.position.set(x,g.y,z);root.add(mesh);g.mesh=mesh;crystals.push(g);
+
+  if (!r.ok || j.error) {
+    throw new Error(j.error || "Помилка сервера");
   }
- }
- z-=7;addPlatform(root,{x:0,y:y+.4,z,w:11,d:11,finish:true},count);
- finishPosition={x:0,y:y+.675,z};
- const water=new THREE.Mesh(new THREE.PlaneGeometry(260,260),new THREE.MeshBasicMaterial({color:0x426f9e}));
- water.rotation.x=-Math.PI/2;water.position.set(0,-18,-Math.abs(z)/2);root.add(water);
- $("levelName").textContent=`SKY PARKOUR · РІВЕНЬ ${level}`;
+
+  return j;
 }
-function buildHammers(level){
- const root=new THREE.Group();root.name="courseRoot";scene.add(root);
- const length=85+Math.min(level*9,100);
- const floor=new THREE.Mesh(new THREE.BoxGeometry(13,.7,length),mat(0x536b87));
- floor.position.set(0,-.35,-length/2);root.add(floor);
- for(let i=0;i<Math.min(5+level,15);i++){
-  const z=-8-i*7.5;
-  const bar=new THREE.Mesh(new THREE.BoxGeometry(12,.25,.35),mat(0x293b59));
-  bar.position.set(0,5,z);root.add(bar);
-  const hammer=new THREE.Group();
-  const shaft=new THREE.Mesh(new THREE.BoxGeometry(.35,3.2,.35),mat(0x8b6748));shaft.position.y=-1;hammer.add(shaft);
-  const head=new THREE.Mesh(new THREE.BoxGeometry(2.5,1.25,1.2),mat(0x50545d));head.position.y=-2.4;hammer.add(head);
-  hammer.position.set(i%2?3.2:-3.2,5,z);
-  hammer.userData={baseX:hammer.position.x,phase:i*.8,range:2.7+Math.min(level*.08,1.5),speed:1.5+level*.05};
-  root.add(hammer);hazards.push(hammer);
- }
- finishPosition={x:0,y:.65,z:-length+5};
- const finish=new THREE.Mesh(new THREE.BoxGeometry(12,.7,7),mat(0xe7c76d));
- finish.position.set(0,0,finishPosition.z);root.add(finish);
- $("levelName").textContent=`🔨 МОЛОТИ · РІВЕНЬ ${level}`;
+
+function say(text) {
+  const box = $("message");
+  box.textContent = text;
+  box.style.display = "block";
+
+  clearTimeout(messageTimer);
+
+  messageTimer = setTimeout(()=>{
+    box.style.display = "none";
+  },2800);
 }
-function buildFruit(level){
- const root=new THREE.Group();root.name="courseRoot";scene.add(root);
- const length=85+Math.min(level*8,100);
- const floor=new THREE.Mesh(new THREE.BoxGeometry(13,.7,length),mat(0x4c8058));
- floor.position.set(0,-.35,-length/2);root.add(floor);
- const rand=seededRandom(level*193+45);
- const count=18+Math.min(level*2,30);
- for(let i=0;i<count;i++){
-  const z=-5-i*length/count,x=(rand()-.5)*9;
-  const poison=rand()<Math.min(.2+level*.01,.42);
-  const mesh=new THREE.Mesh(new THREE.SphereGeometry(.48,14,12),mat(poison?0x8c40b4:([0xe94d40,0xffc83d,0x54c96b][i%3])));
-  mesh.position.set(x,1.15,z);root.add(mesh);
-  fruitItems.push({mesh,x,y:1.15,z,poison,collected:false,id:"fruit_"+i});
- }
- finishPosition={x:0,y:.65,z:-length+4};
- const finish=new THREE.Mesh(new THREE.BoxGeometry(12,.7,7),mat(0xe7c76d));
- finish.position.set(0,0,finishPosition.z);root.add(finish);
- $("levelName").textContent=`🍎 ФРУКТИ · РІВЕНЬ ${level}`;
+
+function mat(color,roughness=.85) {
+  return new THREE.MeshStandardMaterial({
+    color,
+    roughness
+  });
 }
-function buildLevel(level,mode="parkour"){
- clearCourse();gameMode=mode;modeScore=0;
- if(mode==="hammers")buildHammers(level);
- else if(mode==="fruit")buildFruit(level);
- else buildParkour(level);
- $("progress").firstElementChild.style.width="0%";
- currentCheckpoint=0;collected=new Set();
- player.position.set(0,.8,0);velocityY=0;grounded=true;
- levelStartedAt=Date.now();finishSubmitted=false;levelFinishing=false;
+
+function seededRandom(seed) {
+  let s = seed >>> 0;
+
+  return ()=>{
+    s = (s * 1664525 + 1013904223) >>> 0;
+    return s / 4294967296;
+  };
 }
-function isOnPlatform(x,z,p){return Math.abs(x-p.x)<=p.w/2+SUPPORT&&Math.abs(z-p.z)<=p.d/2+SUPPORT}
-async function saveCheckpoint(n){try{await api("/api/game/checkpoint",{checkpoint:n})}catch(e){say(e.message)}}
-function respawn(){
- const cp=checkpoints[currentCheckpoint-1];
- player.position.set(cp?.x||0,(cp?.y||.275)+.5,cp?.z||0);
- velocityY=0;grounded=true;say("Повернення до контрольної точки");
-}
-function collide(previousY){
- const nextY=player.position.y;let landing=null;
- for(const p of platforms){
-  if(!isOnPlatform(player.position.x,player.position.z,p))continue;
-  if(previousY>=p.y-.15&&nextY<=p.y&&(!landing||p.y>landing.y))landing=p;
- }
- if(!landing)return;
- player.position.y=landing.y;velocityY=0;grounded=true;
- if(landing.checkpoint>currentCheckpoint){
-  currentCheckpoint=landing.checkpoint;saveCheckpoint(currentCheckpoint);say("⭐ Контрольну точку збережено!");
- }
- if(landing.finish)finishLevel();
-}
-function updateHazards(t){
- for(const h of hazards){
-  const u=h.userData;
-  h.position.x=u.baseX+Math.sin(t*u.speed+u.phase)*u.range;
-  h.rotation.z=Math.sin(t*u.speed+u.phase)*.7;
-  const dx=player.position.x-h.position.x,dz=player.position.z-h.position.z;
-  if(Math.abs(dx)<1.55&&Math.abs(dz)<1.3&&player.position.y<4.4){
-   respawn();say("🔨 Молот тебе зачепив!");
+
+function updateStats() {
+  const p = state?.player;
+
+  if (!p) return;
+
+  let text = `🪙 ${p.coins} · ⭐ LV ${p.level} · XP ${p.xp}`;
+
+  if (gameMode === "fruit") {
+    text += ` · 🍎 ${modeScore}`;
   }
- }
+
+  $("stats").textContent = text;
 }
-function collectFruits(){
- for(const f of fruitItems){
-  if(f.collected)continue;
-  const d=Math.hypot(player.position.x-f.x,player.position.z-f.z);
-  if(d<1.25&&Math.abs(player.position.y-f.y)<2){
-   f.collected=true;f.mesh.visible=false;
-   if(f.poison){say("☠️ Отруйний фрукт! Штраф — повернення на старт.");player.position.set(0,.8,0);modeScore=Math.max(0,modeScore-1)}
-   else{modeScore++;say("🍎 +1 фрукт!")}
+
+function init3D() {
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x82b9e9);
+  scene.fog = new THREE.Fog(0x82b9e9,65,155);
+
+  camera = new THREE.PerspectiveCamera(
+    65,
+    innerWidth / innerHeight,
+    .1,
+    350
+  );
+
+  renderer = new THREE.WebGLRenderer({
+    canvas:$("world"),
+    antialias:true,
+    powerPreference:"high-performance"
+  });
+
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1,1.5));
+  renderer.setSize(innerWidth,innerHeight);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.12;
+
+  clock = new THREE.Clock();
+
+  scene.add(new THREE.HemisphereLight(
+    0xd9ecff,
+    0x52613f,
+    2
+  ));
+
+  const sun = new THREE.DirectionalLight(0xffedc4,2.2);
+  sun.position.set(-20,35,15);
+  sun.castShadow = true;
+  scene.add(sun);
+
+  createSky();
+  createPlayer();
+
+  addEventListener("resize",resize);
+}
+
+function createSky() {
+  const sun = new THREE.Mesh(
+    new THREE.SphereGeometry(4,18,14),
+    new THREE.MeshBasicMaterial({color:0xffe8a0})
+  );
+
+  sun.position.set(-28,30,-75);
+  scene.add(sun);
+
+  const cloudMat = mat(0xffffff);
+
+  for (let i=0;i<13;i++) {
+    const cloud = new THREE.Group();
+
+    for (let j=0;j<4;j++) {
+      const puff = new THREE.Mesh(
+        new THREE.SphereGeometry(1.5,9,7),
+        cloudMat
+      );
+
+      puff.position.set(
+        j*2-3,
+        Math.random()*.5,
+        Math.random()
+      );
+
+      cloud.add(puff);
+    }
+
+    cloud.position.set(
+      (Math.random()-.5)*100,
+      17+Math.random()*20,
+      -40-Math.random()*130
+    );
+
+    scene.add(cloud);
   }
- }
 }
-async function finishLevel(){
- if(finishSubmitted||levelFinishing)return;
- finishSubmitted=true;levelFinishing=true;
- const elapsed=Date.now()-levelStartedAt;
- say("🏆 ФІНІШ! Зберігаю результат...");
- try{
-  if(roomId&&raceStarted){
-   await api("/api/game/rooms/finish",{room_id:roomId,time_ms:elapsed});
-   raceFinished=true;await pollRoom();showResults();
-  }else{
-   const result=await api("/api/game/complete",{level:currentLevel,time_ms:elapsed});
-   state=result.state||state;updateStats();
-   say(`🏆 Рівень ${currentLevel} пройдено! +${result.reward.coins} монет · +${result.reward.xp} XP`);
-   setTimeout(()=>{
-    currentLevel=Number(result.next_level)||currentLevel+1;
+
+function createPlayer() {
+  player = new THREE.Group();
+
+  const shirt = mat(0x315db4);
+  const skin = mat(0xe5ad7b);
+  const pants = mat(0x29344f);
+  const hair = mat(0x382c29);
+
+  const torso = new THREE.Mesh(
+    new THREE.BoxGeometry(.72,.85,.42),
+    shirt
+  );
+
+  torso.position.y = 1.22;
+  player.add(torso);
+
+  const head = new THREE.Mesh(
+    new THREE.BoxGeometry(.57,.58,.55),
+    skin
+  );
+
+  head.position.y = 1.96;
+  player.add(head);
+
+  const cap = new THREE.Mesh(
+    new THREE.BoxGeometry(.62,.2,.6),
+    hair
+  );
+
+  cap.position.y = 2.34;
+  player.add(cap);
+
+  for (const x of [-.14,.14]) {
+    const eye = new THREE.Mesh(
+      new THREE.BoxGeometry(.055,.07,.025),
+      mat(0x111827)
+    );
+
+    eye.position.set(x,2,.29);
+    player.add(eye);
+  }
+
+  const arms = [];
+  const legs = [];
+
+  for (const side of [-1,1]) {
+    const arm = new THREE.Mesh(
+      new THREE.BoxGeometry(.23,.72,.25),
+      shirt
+    );
+
+    arm.position.set(side*.49,1.2,0);
+    player.add(arm);
+    arms.push(arm);
+
+    const hand = new THREE.Mesh(
+      new THREE.SphereGeometry(.14,8,8),
+      skin
+    );
+
+    hand.position.set(side*.49,.82,0);
+    player.add(hand);
+
+    const leg = new THREE.Mesh(
+      new THREE.BoxGeometry(.27,.68,.3),
+      pants
+    );
+
+    leg.position.set(side*.19,.55,0);
+    player.add(leg);
+    legs.push(leg);
+
+    const foot = new THREE.Mesh(
+      new THREE.BoxGeometry(.3,.18,.42),
+      mat(0x202735)
+    );
+
+    foot.position.set(side*.19,.18,.06);
+    player.add(foot);
+  }
+
+  player.userData = {arms,legs};
+  scene.add(player);
+}
+
+function clearCourse() {
+  const old = scene.getObjectByName("courseRoot");
+
+  if (old) {
+    scene.remove(old);
+
+    old.traverse(o=>{
+      if (o.geometry) o.geometry.dispose();
+
+      if (o.material) {
+        if (Array.isArray(o.material)) {
+          o.material.forEach(m=>m.dispose());
+        } else {
+          o.material.dispose();
+        }
+      }
+    });
+  }
+
+  platforms = [];
+  crystals = [];
+  hazards = [];
+  fruitItems = [];
+  checkpoints = [];
+
+  for (const [id,obj] of otherPlayers) {
+    scene.remove(obj);
+  }
+
+  otherPlayers.clear();
+}
+
+function addPlatform(root,p,index) {
+  const group = new THREE.Group();
+
+  const color = p.finish
+    ? 0xe7c76d
+    : p.start
+      ? 0x61a65d
+      : index%2
+        ? 0x64a8a0
+        : 0x6e9acb;
+
+  const top = new THREE.Mesh(
+    new THREE.BoxGeometry(p.w,.55,p.d),
+    mat(color)
+  );
+
+  top.position.y = p.y;
+  top.castShadow = true;
+  group.add(top);
+
+  const base = new THREE.Mesh(
+    new THREE.BoxGeometry(p.w*.92,.8,p.d*.92),
+    mat(0x805c45)
+  );
+
+  base.position.y = p.y-.62;
+  group.add(base);
+
+  group.position.set(p.x,0,p.z);
+  root.add(group);
+
+  platforms.push({
+    x:p.x,
+    z:p.z,
+    y:p.y+.275,
+    w:p.w,
+    d:p.d,
+    checkpoint:p.checkpoint || 0,
+    finish:!!p.finish
+  });
+
+  if (p.checkpoint) {
+    checkpoints.push({
+      x:p.x,
+      y:p.y+.275,
+      z:p.z
+    });
+
+    const pole = new THREE.Mesh(
+      new THREE.CylinderGeometry(.07,.09,3,8),
+      mat(0x3b4a69)
+    );
+
+    pole.position.set(
+      p.x-p.w*.32,
+      p.y+1.75,
+      p.z
+    );
+
+    root.add(pole);
+
+    const flag = new THREE.Mesh(
+      new THREE.BoxGeometry(1.1,.65,.08),
+      mat(0x43d6a0)
+    );
+
+    flag.position.set(
+      p.x-p.w*.32+.55,
+      p.y+2.6,
+      p.z
+    );
+
+    root.add(flag);
+  }
+
+  if (p.finish) {
+    const ring = new THREE.Mesh(
+      new THREE.TorusGeometry(2.1,.22,12,36),
+      mat(0xffdf68)
+    );
+
+    ring.position.set(p.x,p.y+2.3,p.z);
+    root.add(ring);
+  }
+}
+
+function buildParkour(level) {
+  const rand = seededRandom(level*9187+71);
+  const difficulty = Math.min(level-1,30);
+  const count = Math.min(10+level*2,42);
+
+  let x = 0;
+  let z = 0;
+  let y = 0;
+
+  const root = new THREE.Group();
+  root.name = "courseRoot";
+  scene.add(root);
+
+  addPlatform(root,{
+    x:0,y:0,z:0,w:10,d:10,start:true
+  },0);
+
+  for (let i=1;i<count;i++) {
+    const gap =
+      5.1 +
+      Math.min(difficulty*.22,4) +
+      rand()*1.2;
+
+    z -= gap;
+
+    x += ((rand()-.5)*2) * (1.7+difficulty*.09);
+    x = Math.max(-8,Math.min(8,x));
+
+    y = Math.max(
+      0,
+      Math.min(
+        11+difficulty*.35,
+        y+(rand()-.5)*.5+.32
+      )
+    );
+
+    const w = Math.max(
+      1.9,
+      4.2-difficulty*.075+rand()*.5
+    );
+
+    const d = Math.max(
+      2,
+      4.2-difficulty*.07+rand()*.5
+    );
+
+    const cp = i%5===0;
+
+    addPlatform(root,{
+      x,y,z,w,d,
+      checkpoint:cp?i/5:0
+    },i);
+
+    if (i%2===0) {
+      const g = {
+        x,
+        y:y+1.25,
+        z,
+        id:"crystal_"+i
+      };
+
+      const mesh = new THREE.Mesh(
+        new THREE.OctahedronGeometry(.48),
+        new THREE.MeshStandardMaterial({
+          color:0x5de9ff,
+          emissive:0x087eaa,
+          emissiveIntensity:1.3
+        })
+      );
+
+      mesh.position.set(x,g.y,z);
+      root.add(mesh);
+      g.mesh = mesh;
+      crystals.push(g);
+    }
+  }
+
+  z -= 7;
+
+  addPlatform(root,{
+    x:0,
+    y:y+.4,
+    z,
+    w:11,
+    d:11,
+    finish:true
+  },count);
+
+  finishPosition = {
+    x:0,
+    y:y+.675,
+    z
+  };
+
+  courseLength = Math.abs(z);
+
+  const water = new THREE.Mesh(
+    new THREE.PlaneGeometry(260,260),
+    new THREE.MeshBasicMaterial({color:0x426f9e})
+  );
+
+  water.rotation.x = -Math.PI/2;
+  water.position.set(0,-18,-Math.abs(z)/2);
+  root.add(water);
+
+  $("levelName").textContent =
+    `SKY PARKOUR · РІВЕНЬ ${level}`;
+}
+
+function buildHammers(level) {
+  const root = new THREE.Group();
+  root.name = "courseRoot";
+  scene.add(root);
+
+  const length = 85+Math.min(level*9,100);
+  courseLength = length;
+
+  // Суцільна підлога — персонаж більше не провалюється.
+  const floor = new THREE.Mesh(
+    new THREE.BoxGeometry(13,.7,length),
+    mat(0x536b87)
+  );
+
+  floor.position.set(0,-.35,-length/2);
+  root.add(floor);
+
+  for (let i=0;i<Math.min(5+level,15);i++) {
+    const z = -8-i*7.5;
+
+    const bar = new THREE.Mesh(
+      new THREE.BoxGeometry(12,.25,.35),
+      mat(0x293b59)
+    );
+
+    bar.position.set(0,5,z);
+    root.add(bar);
+
+    const hammer = new THREE.Group();
+
+    const shaft = new THREE.Mesh(
+      new THREE.BoxGeometry(.35,3.2,.35),
+      mat(0x8b6748)
+    );
+
+    shaft.position.y = -1;
+    hammer.add(shaft);
+
+    const head = new THREE.Mesh(
+      new THREE.BoxGeometry(2.5,1.25,1.2),
+      mat(0x50545d)
+    );
+
+    head.position.y = -2.4;
+    hammer.add(head);
+
+    hammer.position.set(
+      i%2 ? 3.2 : -3.2,
+      5,
+      z
+    );
+
+    hammer.userData = {
+      baseX:hammer.position.x,
+      phase:i*.8,
+      range:2.7+Math.min(level*.08,1.5),
+      speed:1.5+level*.05
+    };
+
+    root.add(hammer);
+    hazards.push(hammer);
+  }
+
+  finishPosition = {
+    x:0,
+    y:.65,
+    z:-length+5
+  };
+
+  const finish = new THREE.Mesh(
+    new THREE.BoxGeometry(12,.7,7),
+    mat(0xe7c76d)
+  );
+
+  finish.position.set(0,0,finishPosition.z);
+  root.add(finish);
+
+  $("levelName").textContent =
+    `🔨 МОЛОТИ · РІВЕНЬ ${level}`;
+}
+
+function buildFruit(level) {
+  const root = new THREE.Group();
+  root.name = "courseRoot";
+  scene.add(root);
+
+  const length = 85+Math.min(level*8,100);
+  courseLength = length;
+
+  const floor = new THREE.Mesh(
+    new THREE.BoxGeometry(13,.7,length),
+    mat(0x4c8058)
+  );
+
+  floor.position.set(0,-.35,-length/2);
+  root.add(floor);
+
+  const rand = seededRandom(level*193+45);
+  const count = 18+Math.min(level*2,30);
+
+  for (let i=0;i<count;i++) {
+    const z = -5-i*length/count;
+    const x = (rand()-.5)*9;
+
+    const poison = rand() <
+      Math.min(.2+level*.01,.42);
+
+    const mesh = new THREE.Mesh(
+      new THREE.SphereGeometry(.48,14,12),
+      mat(
+        poison
+          ? 0x8c40b4
+          : [0xe94d40,0xffc83d,0x54c96b][i%3]
+      )
+    );
+
+    mesh.position.set(x,1.15,z);
+    root.add(mesh);
+
+    fruitItems.push({
+      mesh,
+      x,
+      y:1.15,
+      z,
+      poison,
+      collected:false,
+      id:"fruit_"+i
+    });
+  }
+
+  finishPosition = {
+    x:0,
+    y:.65,
+    z:-length+4
+  };
+
+  const finish = new THREE.Mesh(
+    new THREE.BoxGeometry(12,.7,7),
+    mat(0xe7c76d)
+  );
+
+  finish.position.set(0,0,finishPosition.z);
+  root.add(finish);
+
+  $("levelName").textContent =
+    `🍎 ФРУКТИ · РІВЕНЬ ${level}`;
+}
+
+function buildLevel(level,mode="parkour") {
+  clearCourse();
+
+  gameMode = mode;
+  modeScore = 0;
+  lastHit = 0;
+
+  if (mode === "hammers") {
+    buildHammers(level);
+  } else if (mode === "fruit") {
+    buildFruit(level);
+  } else {
+    buildParkour(level);
+  }
+
+  $("progress").firstElementChild.style.width = "0%";
+
+  currentCheckpoint = 0;
+  collected = new Set();
+
+  // Раніше зібрані кристали не показуються повторно.
+  if (gameMode === "parkour") {
+    const old = new Set(state?.collected || []);
+
+    for (const g of crystals) {
+      if (old.has(g.id)) {
+        g.mesh.visible = false;
+        collected.add(g.id);
+      }
+    }
+  }
+
+  player.position.set(0,.8,0);
+  velocityY = 0;
+  grounded = true;
+
+  levelStartedAt = Date.now();
+  finishSubmitted = false;
+  levelFinishing = false;
+
+  updateStats();
+}
+
+function isOnPlatform(x,z,p) {
+  return (
+    Math.abs(x-p.x) <= p.w/2+SUPPORT &&
+    Math.abs(z-p.z) <= p.d/2+SUPPORT
+  );
+}
+
+async function saveCheckpoint(n) {
+  try {
+    await api("/api/game/checkpoint",{checkpoint:n});
+  } catch(e) {
+    say(e.message);
+  }
+}
+
+function respawn() {
+  const cp = checkpoints[currentCheckpoint-1];
+
+  player.position.set(
+    cp?.x || 0,
+    (cp?.y || .275)+.5,
+    cp?.z || 0
+  );
+
+  velocityY = 0;
+  grounded = true;
+}
+
+function collide(previousY) {
+  const nextY = player.position.y;
+  let landing = null;
+
+  for (const p of platforms) {
+    if (!isOnPlatform(
+      player.position.x,
+      player.position.z,
+      p
+    )) continue;
+
+    if (
+      previousY >= p.y-.15 &&
+      nextY <= p.y &&
+      (!landing || p.y>landing.y)
+    ) {
+      landing = p;
+    }
+  }
+
+  if (!landing) return;
+
+  player.position.y = landing.y;
+  velocityY = 0;
+  grounded = true;
+
+  if (landing.checkpoint>currentCheckpoint) {
+    currentCheckpoint = landing.checkpoint;
+    saveCheckpoint(currentCheckpoint);
+    say("⭐ Контрольну точку збережено!");
+  }
+
+  if (landing.finish) {
+    finishLevel();
+  }
+}
+
+function collideGround() {
+  if (player.position.y <= 0) {
+    player.position.y = 0;
+    velocityY = 0;
+    grounded = true;
+  }
+}
+
+function updateHazards(t) {
+  for (const h of hazards) {
+    const u = h.userData;
+
+    h.position.x =
+      u.baseX +
+      Math.sin(t*u.speed+u.phase)*u.range;
+
+    h.rotation.z =
+      Math.sin(t*u.speed+u.phase)*.7;
+
+    const dx = player.position.x-h.position.x;
+    const dz = player.position.z-h.position.z;
+
+    if (
+      Math.abs(dx)<1.55 &&
+      Math.abs(dz)<1.3 &&
+      player.position.y<4.4
+    ) {
+      if (Date.now()-lastHit<1200) continue;
+
+      lastHit = Date.now();
+      respawn();
+      say("🔨 Молот тебе зачепив!");
+    }
+  }
+}
+
+function collectFruits() {
+  for (const f of fruitItems) {
+    if (f.collected) continue;
+
+    const d = Math.hypot(
+      player.position.x-f.x,
+      player.position.z-f.z
+    );
+
+    if (
+      d<1.25 &&
+      Math.abs(player.position.y-f.y)<2
+    ) {
+      f.collected = true;
+      f.mesh.visible = false;
+
+      if (f.poison) {
+        say("☠️ Отруйний фрукт! Повернення на старт.");
+
+        player.position.set(0,.8,0);
+        velocityY = 0;
+        grounded = true;
+
+        modeScore = Math.max(0,modeScore-1);
+      } else {
+        modeScore++;
+        say("🍎 +1 фрукт!");
+      }
+
+      updateStats();
+    }
+  }
+}
+
+async function finishLevel() {
+  if (finishSubmitted || levelFinishing) return;
+
+  finishSubmitted = true;
+  levelFinishing = true;
+
+  const elapsed = Date.now()-levelStartedAt;
+
+  say("🏆 ФІНІШ! Зберігаю результат...");
+
+  try {
+    // Зберігаємо проходження для всіх режимів.
+    const result = await api("/api/game/complete",{
+      level:currentLevel,
+      time_ms:elapsed,
+      mode:gameMode
+    });
+
+    state = result.state || state;
+    updateStats();
+
+    if (roomId && raceStarted) {
+      await api("/api/game/rooms/finish",{
+        room_id:roomId,
+        time_ms:elapsed
+      });
+
+      raceFinished = true;
+
+      await pollRoom();
+      showResults();
+      return;
+    }
+
+    const reward = result.reward || {};
+
+    let extra = "";
+
+    if (gameMode === "fruit") {
+      extra = ` · 🍎 ${modeScore} фруктів`;
+    }
+
+    say(
+      `🏆 Рівень ${currentLevel} пройдено! ` +
+      `+${reward.coins || 0} монет · ` +
+      `+${reward.xp || 0} XP${extra}`
+    );
+
+    setTimeout(()=>{
+      currentLevel = Number(result.next_level) ||
+        currentLevel+1;
+
+      buildLevel(currentLevel,gameMode);
+
+      say(
+        `🚀 Рівень ${currentLevel}! ` +
+        `Складність зросла!`
+      );
+    },1800);
+
+  } catch(e) {
+    finishSubmitted = false;
+    levelFinishing = false;
+    say(e.message);
+  }
+}
+
+function collectCrystals() {
+  for (const g of crystals) {
+    if (!g.mesh.visible || collected.has(g.id)) {
+      continue;
+    }
+
+    const distance = new THREE.Vector3(
+      g.x,g.y,g.z
+    ).distanceTo(
+      player.position.clone().add(
+        new THREE.Vector3(0,1.3,0)
+      )
+    );
+
+    if (distance<1.3) {
+      g.mesh.visible = false;
+      collected.add(g.id);
+
+      api("/api/game/collect",{
+        crystal_id:g.id,
+        level:currentLevel
+      })
+      .then(r=>{
+        if (r.state) {
+          state = r.state;
+          updateStats();
+        }
+
+        if (!r.already_collected) {
+          say("💎 +5 монет · +10 XP");
+        }
+      })
+      .catch(e=>say(e.message));
+    }
+  }
+}
+
+function updateMovement(dt) {
+  let x = 0;
+  let z = 0;
+
+  if (keys.ArrowLeft || keys.a || keys.A) x--;
+  if (keys.ArrowRight || keys.d || keys.D) x++;
+  if (keys.ArrowUp || keys.w || keys.W) z--;
+  if (keys.ArrowDown || keys.s || keys.S) z++;
+
+  x += move.x;
+  z += move.z;
+
+  const len = Math.hypot(x,z);
+
+  if (len>1) {
+    x /= len;
+    z /= len;
+  }
+
+  const previousY = player.position.y;
+
+  player.position.x += x*WALK_SPEED*dt;
+  player.position.z += z*WALK_SPEED*dt;
+
+  player.position.x = Math.max(
+    -5.7,
+    Math.min(5.7,player.position.x)
+  );
+
+  if (jumpQueued && grounded) {
+    velocityY = JUMP_SPEED;
+    grounded = false;
+  }
+
+  jumpQueued = false;
+
+  velocityY -= GRAVITY*dt;
+  player.position.y += velocityY*dt;
+
+  grounded = false;
+
+  if (gameMode === "parkour") {
+    collide(previousY);
+
+    if (player.position.y<-12) {
+      respawn();
+    }
+
+    collectCrystals();
+  } else {
+    collideGround();
+
+    if (player.position.y<-12) {
+      respawn();
+    }
+
+    if (gameMode === "hammers") {
+      updateHazards(clock.elapsedTime);
+    }
+
+    if (gameMode === "fruit") {
+      collectFruits();
+    }
+  }
+
+  const moving = Math.abs(x)+Math.abs(z)>.05;
+
+  if (moving) {
+    walkTime += dt*11;
+
+    player.rotation.y = Math.atan2(x,z);
+
+    player.userData.legs[0].rotation.x =
+      Math.sin(walkTime)*.65;
+
+    player.userData.legs[1].rotation.x =
+      -Math.sin(walkTime)*.65;
+
+    player.userData.arms[0].rotation.x =
+      -Math.sin(walkTime)*.4;
+
+    player.userData.arms[1].rotation.x =
+      Math.sin(walkTime)*.4;
+  }
+
+  const progress = Math.max(
+    0,
+    Math.min(
+      100,
+      (-player.position.z/courseLength)*100
+    )
+  );
+
+  $("progress").firstElementChild.style.width =
+    progress+"%";
+
+  if (
+    gameMode !== "parkour" &&
+    player.position.z<=finishPosition.z+1
+  ) {
+    finishLevel();
+  }
+}
+
+const camTarget = new THREE.Vector3();
+const camDesired = new THREE.Vector3();
+
+function updateCamera(dt) {
+  camDesired.set(
+    player.position.x+8,
+    player.position.y+7,
+    player.position.z+11
+  );
+
+  camera.position.lerp(
+    camDesired,
+    Math.min(1,dt*3.8)
+  );
+
+  camTarget.set(
+    player.position.x,
+    player.position.y+1.1,
+    player.position.z-3
+  );
+
+  camera.lookAt(camTarget);
+}
+
+function updateOtherPlayers(list) {
+  const alive = new Set();
+
+  for (const d of list || []) {
+    const id = String(d.telegram_id);
+
+    if (id === String(state?.player?.telegram_id)) {
+      continue;
+    }
+
+    alive.add(id);
+
+    if (!otherPlayers.has(id)) {
+      const avatar = new THREE.Group();
+
+      const body = new THREE.Mesh(
+        new THREE.BoxGeometry(.7,1,.45),
+        mat(0xc66ce8)
+      );
+
+      body.position.y = 1.1;
+      avatar.add(body);
+
+      const head = new THREE.Mesh(
+        new THREE.BoxGeometry(.55,.55,.55),
+        mat(0xe8b88c)
+      );
+
+      head.position.y = 1.9;
+      avatar.add(head);
+
+      scene.add(avatar);
+      otherPlayers.set(id,avatar);
+    }
+
+    const avatar = otherPlayers.get(id);
+
+    avatar.position.lerp(
+      new THREE.Vector3(
+        Number(d.x)||0,
+        Number(d.y)||0,
+        Number(d.z)||0
+      ),
+      .5
+    );
+  }
+
+  for (const [id,obj] of otherPlayers) {
+    if (!alive.has(id)) {
+      scene.remove(obj);
+      otherPlayers.delete(id);
+    }
+  }
+
+  $("online").textContent =
+    "Гравців поруч: "+otherPlayers.size;
+}
+
+async function refreshState() {
+  try {
+    state = await api("/api/game/state");
+    updateStats();
+
+    if (!roomId) {
+      updateOtherPlayers(state.online || []);
+    }
+  } catch(e) {
+    say(e.message);
+  }
+}
+
+async function syncPresence() {
+  try {
+    await api("/api/game/presence",{
+      x:player.position.x,
+      y:player.position.y,
+      z:player.position.z
+    });
+  } catch(e) {}
+}
+
+async function createRaceRoom() {
+  try {
+    const mode = $("modeSelect").value;
+
+    const r = await api("/api/game/rooms/create",{
+      level:currentLevel,
+      mode
+    });
+
+    roomId = r.room_id;
+    roomInfo = r;
+
+    gameMode = mode;
+
+    showRoomPanel();
+
+    say("Кімнату створено! Запроси друзів.");
+
+    await pollRoom();
+
+  } catch(e) {
+    say(e.message);
+  }
+}
+
+function showRoomPanel() {
+  $("roomPanel").style.display = "block";
+  $("roomCode").textContent = roomId;
+
+  $("roomPlayers").textContent =
+    "Очікування гравців...";
+
+  $("createRoom").style.display = "none";
+  $("joinToggle").style.display = "none";
+  $("joinBox").style.display = "none";
+}
+
+async function joinRaceRoom(code) {
+  try {
+    const r = await api("/api/game/rooms/join",{
+      room_id:code
+    });
+
+    roomId = r.room_id;
+    currentLevel = Number(r.level)||currentLevel;
+
+    gameMode = r.mode || "parkour";
+    $("modeSelect").value = gameMode;
+
+    showRoomPanel();
+
+    say("Ти приєднався до кімнати!");
+
+    await pollRoom();
+
+  } catch(e) {
+    say(e.message);
+  }
+}
+
+async function pollRoom() {
+  if (!roomId) return;
+
+  try {
+    const r = await api(
+      "/api/game/rooms/state",
+      {room_id:roomId}
+    );
+
+    roomInfo = r;
+
+    $("roomPlayers").textContent =
+      r.players.map((p,i)=>{
+        const name =
+          p.first_name ||
+          p.username ||
+          "Гравець";
+
+        const status = p.finished_at
+          ? "🏁"
+          : "🟢";
+
+        return `${i+1}. ${status} ${name}`;
+      }).join("\n") || "Немає гравців";
+
+    const onlinePlayers = r.players.filter(p=>{
+      return (
+        Date.now()/1000 -
+        Number(p.last_seen || 0)
+      ) < 30;
+    });
+
+    updateOtherPlayers(onlinePlayers);
+
+    if (
+      r.room.status === "racing" &&
+      !raceStarted
+    ) {
+      raceStarted = true;
+
+      gameMode = r.room.mode || "parkour";
+      currentLevel = Number(r.room.level)||currentLevel;
+
+      buildLevel(currentLevel,gameMode);
+
+      started = true;
+      $("menu").style.display = "none";
+
+      say("🏁 Гонка почалася! Вперед!");
+    }
+
+    if (
+      r.room.status === "finished" &&
+      raceFinished
+    ) {
+      showResults();
+    }
+
+  } catch(e) {
+    say(e.message);
+  }
+}
+
+async function startRace() {
+  if (!roomId) return;
+
+  try {
+    await api("/api/game/rooms/start",{
+      room_id:roomId
+    });
+
+    await pollRoom();
+
+  } catch(e) {
+    say(e.message);
+  }
+}
+
+async function syncRoom() {
+  if (!roomId || !raceStarted || raceFinished) {
+    return;
+  }
+
+  try {
+    await api("/api/game/rooms/position",{
+      room_id:roomId,
+      x:player.position.x,
+      y:player.position.y,
+      z:player.position.z
+    });
+  } catch(e) {}
+}
+
+function escapeHtml(s) {
+  return String(s).replace(
+    /[&<>"']/g,
+    c=>({
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#39;"
+    }[c])
+  );
+}
+
+function showResults() {
+  if (!roomId) return;
+
+  const players = roomInfo?.players || [];
+
+  const sorted = [...players].sort((a,b)=>{
+    if (!a.finished_at) return 1;
+    if (!b.finished_at) return -1;
+
+    return Number(a.finish_time)-Number(b.finish_time);
+  });
+
+  $("resultsList").innerHTML = sorted.map((p,i)=>{
+    const time = p.finish_time
+      ? `${(p.finish_time/1000).toFixed(2)} сек`
+      : "Не фінішував";
+
+    const name = escapeHtml(
+      p.first_name || p.username || "Гравець"
+    );
+
+    return (
+      `<div>${i+1}. ` +
+      `${i===0&&p.finish_time?"🏆 ":""}` +
+      `${name} — ${time}</div>`
+    );
+  }).join("");
+
+  $("results").style.display = "flex";
+}
+
+async function leaveRoom() {
+  if (roomId) {
+    try {
+      await api("/api/game/rooms/leave",{
+        room_id:roomId
+      });
+    } catch(e) {}
+  }
+
+  roomId = null;
+  roomInfo = null;
+  raceStarted = false;
+  raceFinished = false;
+
+  for (const [id,obj] of otherPlayers) {
+    scene.remove(obj);
+  }
+
+  otherPlayers.clear();
+
+  $("roomPanel").style.display = "none";
+  $("createRoom").style.display = "block";
+  $("joinToggle").style.display = "block";
+}
+
+async function copyInvite() {
+  if (!roomInfo?.invite_url) return;
+
+  try {
+    await navigator.clipboard.writeText(
+      roomInfo.invite_url
+    );
+
+    say("Посилання скопійовано!");
+
+  } catch(e) {
+    tg?.openTelegramLink?.(roomInfo.invite_url);
+  }
+}
+
+function shareInvite() {
+  if (!roomInfo?.invite_url) return;
+
+  const url = encodeURIComponent(
+    roomInfo.invite_url
+  );
+
+  const text = encodeURIComponent(
+    "Приєднуйся до моєї гонки в GAMER WORLD!"
+  );
+
+  tg?.openTelegramLink?.(
+    `https://t.me/share/url?url=${url}&text=${text}`
+  );
+}
+
+function resize() {
+  if (!renderer || !camera) return;
+
+  camera.aspect = innerWidth/innerHeight;
+  camera.updateProjectionMatrix();
+
+  renderer.setSize(innerWidth,innerHeight);
+}
+
+function animate() {
+  requestAnimationFrame(animate);
+
+  if (!renderer || !scene) return;
+
+  const dt = Math.min(clock.getDelta(),.04);
+  const elapsed = clock.elapsedTime;
+
+  for (const g of crystals) {
+    if (g.mesh?.visible) {
+      g.mesh.rotation.y += dt*1.8;
+
+      g.mesh.position.y =
+        g.y+Math.sin(elapsed*2+g.z)*.15;
+    }
+  }
+
+  for (const f of fruitItems) {
+    if (!f.collected) {
+      f.mesh.rotation.y += dt;
+    }
+  }
+
+  if (started && gameReady) {
+    updateMovement(dt);
+    updateCamera(dt);
+
+    const t = Date.now();
+
+    if (t-lastSync>700) {
+      lastSync = t;
+
+      if (roomId && raceStarted) {
+        syncRoom();
+      } else if (!roomId) {
+        syncPresence();
+      }
+    }
+
+    if (t-lastRefresh>1800) {
+      lastRefresh = t;
+
+      if (roomId) {
+        pollRoom();
+      } else {
+        refreshState();
+      }
+    }
+
+  } else if (player) {
+    updateCamera(dt);
+
+    const t = Date.now();
+
+    // Оновлюємо кімнату навіть до старту гонки.
+    if (roomId && t-lastRefresh>1800) {
+      lastRefresh = t;
+      pollRoom();
+    }
+  }
+
+  renderer.render(scene,camera);
+}
+
+function updateJoystick(e) {
+  const r = $("joystick").getBoundingClientRect();
+
+  let dx = e.clientX-(r.left+r.width/2);
+  let dy = e.clientY-(r.top+r.height/2);
+
+  const max = 42;
+  const d = Math.hypot(dx,dy);
+
+  if (d>max) {
+    dx = dx/d*max;
+    dy = dy/d*max;
+  }
+
+  $("stick").style.transform =
+    `translate(${dx}px,${dy}px)`;
+
+  move = {
+    x:dx/max,
+    z:dy/max
+  };
+}
+
+function resetJoystick() {
+  joystickPointer = null;
+  move = {x:0,z:0};
+
+  $("stick").style.transform =
+    "translate(0px,0px)";
+}
+
+$("joystick").addEventListener(
+  "pointerdown",
+  e=>{
+    e.preventDefault();
+
+    joystickPointer = e.pointerId;
+
+    $("joystick").setPointerCapture(
+      e.pointerId
+    );
+
+    updateJoystick(e);
+  }
+);
+
+$("joystick").addEventListener(
+  "pointermove",
+  e=>{
+    if (e.pointerId===joystickPointer) {
+      e.preventDefault();
+      updateJoystick(e);
+    }
+  }
+);
+
+$("joystick").addEventListener(
+  "pointerup",
+  e=>{
+    if (e.pointerId===joystickPointer) {
+      resetJoystick();
+    }
+  }
+);
+
+$("joystick").addEventListener(
+  "pointercancel",
+  resetJoystick
+);
+
+$("jump").addEventListener(
+  "pointerdown",
+  e=>{
+    e.preventDefault();
+    jumpQueued = true;
+  }
+);
+
+addEventListener("keydown",e=>{
+  keys[e.key] = true;
+
+  if (e.code==="Space") {
+    e.preventDefault();
+    jumpQueued = true;
+  }
+});
+
+addEventListener("keyup",e=>{
+  keys[e.key] = false;
+});
+
+addEventListener("blur",()=>{
+  keys = {};
+  resetJoystick();
+});
+
+$("start").onclick = ()=>{
+  if (!gameReady) return;
+
+  gameMode = $("modeSelect").value;
+
+  started = true;
+  $("menu").style.display = "none";
+
+  buildLevel(currentLevel,gameMode);
+
+  if (gameMode==="parkour") {
+    say("Ласкаво просимо до SKY PARKOUR!");
+  } else if (gameMode==="hammers") {
+    say("🔨 Ухиляйся від молотів і дістанься фінішу!");
+  } else {
+    say("🍎 Збирай фрукти та уникай отруйних!");
+  }
+};
+
+$("createRoom").onclick = createRaceRoom;
+
+$("joinToggle").onclick = ()=>{
+  $("joinBox").style.display =
+    $("joinBox").style.display==="block"
+      ? "none"
+      : "block";
+};
+
+$("joinRoom").onclick = ()=>{
+  joinRaceRoom(
+    $("roomInput").value.trim().toUpperCase()
+  );
+};
+
+$("roomInput").addEventListener("keydown",e=>{
+  if (e.key==="Enter") {
+    joinRaceRoom(
+      $("roomInput").value.trim().toUpperCase()
+    );
+  }
+});
+
+$("startRace").onclick = startRace;
+$("leaveRoom").onclick = leaveRoom;
+$("copyInvite").onclick = copyInvite;
+$("shareInvite").onclick = shareInvite;
+
+$("action").onclick = ()=>{
+  if (gameMode==="fruit") {
+    say("🍎 Збирай кольорові фрукти, уникай фіолетових!");
+  } else if (gameMode==="hammers") {
+    say("🔨 Ухиляйся від молотів!");
+  } else {
+    say("💎 Рухайся до фінішу та збирай кристали!");
+  }
+};
+
+$("resultContinue").onclick = async()=>{
+  $("results").style.display = "none";
+  $("menu").style.display = "flex";
+
+  started = false;
+
+  await leaveRoom();
+};
+
+async function boot() {
+  try {
+    if (!tg?.initData) {
+      $("loading").textContent =
+        "Відкрий гру через Telegram-бота.";
+
+      return;
+    }
+
+    $("loading").textContent =
+      "Завантаження 3D-двигуна...";
+
+    // Динамічний імпорт: якщо CDN недоступний,
+    // користувач побачить зрозумілу помилку.
+    const module = await import(
+      "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+    );
+
+    THREE = module;
+
+    $("loading").textContent =
+      "Створення ігрового світу...";
+
+    init3D();
+
+    $("loading").textContent =
+      "Підключення до сервера...";
+
+    state = await api("/api/game/state");
+
+    currentLevel = Math.max(
+      1,
+      Number(state.current_level)||1
+    );
+
     buildLevel(currentLevel,"parkour");
-    say(`🚀 Рівень ${currentLevel}! Складність зросла!`);
-   },1800);
-  }
- }catch(e){finishSubmitted=false;levelFinishing=false;say(e.message)}
-}
-function collectCrystals(){
- for(const g of crystals){
-  if(!g.mesh.visible||collected.has(g.id))continue;
-  if(new THREE.Vector3(g.x,g.y,g.z).distanceTo(player.position.clone().add(new THREE.Vector3(0,1.3,0)))<1.3){
-   g.mesh.visible=false;collected.add(g.id);
-   api("/api/game/collect",{crystal_id:g.id,level:currentLevel})
-   .then(r=>{if(r.state){state=r.state;updateStats()}if(!r.already_collected)say("💎 +5 монет · +10 XP")})
-   .catch(e=>say(e.message));
-  }
- }
-}
-function updateMovement(dt){
- let x=0,z=0;
- if(keys.ArrowLeft||keys.a||keys.A)x--;
- if(keys.ArrowRight||keys.d||keys.D)x++;
- if(keys.ArrowUp||keys.w||keys.W)z--;
- if(keys.ArrowDown||keys.s||keys.S)z++;
- x+=move.x;z+=move.z;
- const len=Math.hypot(x,z);if(len>1){x/=len;z/=len}
- const previousY=player.position.y;
- player.position.x+=x*WALK_SPEED*dt;
- player.position.z+=z*WALK_SPEED*dt;
- player.position.x=Math.max(-5.7,Math.min(5.7,player.position.x));
- if(jumpQueued&&grounded){velocityY=JUMP_SPEED;grounded=false}
- jumpQueued=false;velocityY-=GRAVITY*dt;player.position.y+=velocityY*dt;
- grounded=false;
- if(gameMode==="parkour")collide(previousY);
- if(player.position.y<-12)respawn();
- if(gameMode==="hammers")updateHazards(clock.elapsedTime);
- if(gameMode==="fruit")collectFruits();
- if(gameMode==="parkour")collectCrystals();
- const moving=Math.abs(x)+Math.abs(z)>.05;
- if(moving){
-  walkTime+=dt*11;player.rotation.y=Math.atan2(x,z);
-  player.userData.legs[0].rotation.x=Math.sin(walkTime)*.65;
-  player.userData.legs[1].rotation.x=-Math.sin(walkTime)*.65;
-  player.userData.arms[0].rotation.x=-Math.sin(walkTime)*.4;
-  player.userData.arms[1].rotation.x=Math.sin(walkTime)*.4;
- }
- const progress=Math.max(0,Math.min(100,(-player.position.z/Math.abs(finishPosition.z))*100));
- $("progress").firstElementChild.style.width=progress+"%";
- if(gameMode!=="parkour"&&player.position.z<=finishPosition.z+1)finishLevel();
-}
-const camTarget=new THREE.Vector3(),camDesired=new THREE.Vector3();
-function updateCamera(dt){
- camDesired.set(player.position.x+8,player.position.y+7,player.position.z+11);
- camera.position.lerp(camDesired,Math.min(1,dt*3.8));
- camTarget.set(player.position.x,player.position.y+1.1,player.position.z-3);
- camera.lookAt(camTarget);
-}
-function updateOtherPlayers(list){
- const alive=new Set();
- for(const d of list||[]){
-  const id=String(d.telegram_id);
-  if(id===String(state?.player?.telegram_id))continue;
-  alive.add(id);
-  if(!otherPlayers.has(id)){
-   const avatar=new THREE.Group();
-   const body=new THREE.Mesh(new THREE.BoxGeometry(.7,1,.45),mat(0xc66ce8));body.position.y=1.1;avatar.add(body);
-   const head=new THREE.Mesh(new THREE.BoxGeometry(.55,.55,.55),mat(0xe8b88c));head.position.y=1.9;avatar.add(head);
-   scene.add(avatar);otherPlayers.set(id,avatar);
-  }
-  const avatar=otherPlayers.get(id);
-  avatar.position.lerp(new THREE.Vector3(Number(d.x)||0,Number(d.y)||0,Number(d.z)||0),.5);
- }
- for(const [id,obj] of otherPlayers)if(!alive.has(id)){scene.remove(obj);otherPlayers.delete(id)}
- $("online").textContent="Гравців поруч: "+otherPlayers.size;
-}
-async function refreshState(){
- try{state=await api("/api/game/state");updateStats();if(!roomId)updateOtherPlayers(state.online||[])}
- catch(e){say(e.message)}
-}
-async function syncPresence(){
- try{await api("/api/game/presence",{x:player.position.x,y:player.position.y,z:player.position.z})}catch(e){}
-}
-async function createRaceRoom(){
- try{
-  const mode=$("modeSelect").value;
-  const r=await api("/api/game/rooms/create",{level:currentLevel,mode});
-  roomId=r.room_id;roomInfo=r;showRoomPanel();say("Кімнату створено! Запроси друзів.");await pollRoom();
- }catch(e){say(e.message)}
-}
-function showRoomPanel(){
- $("roomPanel").style.display="block";$("roomCode").textContent=roomId;
- $("roomPlayers").textContent="Очікування гравців...";
- $("createRoom").style.display="none";$("joinToggle").style.display="none";$("joinBox").style.display="none";
-}
-async function joinRaceRoom(code){
- try{
-  const r=await api("/api/game/rooms/join",{room_id:code});
-  roomId=r.room_id;currentLevel=Number(r.level)||currentLevel;
-  gameMode=r.mode||"parkour";$("modeSelect").value=gameMode;
-  showRoomPanel();say("Ти приєднався до кімнати!");await pollRoom();
- }catch(e){say(e.message)}
-}
-async function pollRoom(){
- if(!roomId)return;
- try{
-  const r=await api("/api/game/rooms/state",{room_id:roomId});roomInfo=r;
-  $("roomPlayers").textContent=r.players.map((p,i)=>
-   `${i+1}. ${p.finished_at?"🏁":"🟢"} ${p.first_name||p.username||"Гравець"}`
-  ).join("\n")||"Немає гравців";
-  if(r.room.status==="racing"&&!raceStarted){
-   raceStarted=true;gameMode=r.room.mode||"parkour";currentLevel=Number(r.room.level)||currentLevel;
-   buildLevel(currentLevel,gameMode);started=true;$("menu").style.display="none";
-   say("🏁 Гонка почалася! Вперед!");
-  }
-  if(r.room.status==="finished"&&raceFinished)showResults();
-  updateOtherPlayers(r.players.filter(p=>Date.now()/1000-Number(p.last_seen||0)<30));
- }catch(e){say(e.message)}
-}
-async function startRace(){
- if(!roomId)return;
- try{await api("/api/game/rooms/start",{room_id:roomId});await pollRoom()}
- catch(e){say(e.message)}
-}
-async function syncRoom(){
- if(!roomId||!raceStarted||raceFinished)return;
- try{await api("/api/game/rooms/position",{room_id:roomId,x:player.position.x,y:player.position.y,z:player.position.z})}catch(e){}
-}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function showResults(){
- if(!roomId)return;
- const players=roomInfo?.players||[];
- const sorted=[...players].sort((a,b)=>{
-  if(!a.finished_at)return 1;if(!b.finished_at)return -1;
-  return Number(a.finish_time)-Number(b.finish_time);
- });
- $("resultsList").innerHTML=sorted.map((p,i)=>{
-  const time=p.finish_time?`${(p.finish_time/1000).toFixed(2)} сек`:"Ще в дорозі";
-  return `<div>${i+1}. ${i===0&&p.finished_at?"🏆 ":""}${escapeHtml(p.first_name||p.username||"Гравець")} — ${time}</div>`;
- }).join("");
- $("results").style.display="flex";
-}
-async function leaveRoom(){
- if(roomId)try{await api("/api/game/rooms/leave",{room_id:roomId})}catch(e){}
- roomId=null;roomInfo=null;raceStarted=false;raceFinished=false;
- $("roomPanel").style.display="none";$("createRoom").style.display="block";$("joinToggle").style.display="block";
-}
-async function copyInvite(){
- if(!roomInfo?.invite_url)return;
- try{await navigator.clipboard.writeText(roomInfo.invite_url);say("Посилання скопійовано!")}
- catch(e){tg?.openTelegramLink?.(roomInfo.invite_url)}
-}
-function shareInvite(){
- if(!roomInfo?.invite_url)return;
- const url=encodeURIComponent(roomInfo.invite_url);
- const text=encodeURIComponent("Приєднуйся до моєї гонки в GAMER WORLD!");
- tg?.openTelegramLink?.(`https://t.me/share/url?url=${url}&text=${text}`);
-}
-function resize(){
- if(!renderer||!camera)return;
- camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);
-}
-function animate(){
- requestAnimationFrame(animate);
- if(!renderer||!scene)return;
- const dt=Math.min(clock.getDelta(),.04),elapsed=clock.elapsedTime;
- for(const g of crystals)if(g.mesh?.visible){g.mesh.rotation.y+=dt*1.8;g.mesh.position.y=g.y+Math.sin(elapsed*2+g.z)*.15}
- for(const f of fruitItems)if(!f.collected)f.mesh.rotation.y+=dt;
- if(started&&gameReady){
-  updateMovement(dt);updateCamera(dt);
-  const t=Date.now();
-  if(t-lastSync>1000){lastSync=t;if(roomId&&raceStarted)syncRoom();else syncPresence()}
-  if(t-lastRefresh>1800){lastRefresh=t;if(roomId)pollRoom();else refreshState()}
- }else if(player)updateCamera(dt);
- renderer.render(scene,camera);
-}
-function updateJoystick(e){
- const r=$("joystick").getBoundingClientRect();
- let dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
- const max=42,d=Math.hypot(dx,dy);
- if(d>max){dx=dx/d*max;dy=dy/d*max}
- $("stick").style.transform=`translate(${dx}px,${dy}px)`;
- move={x:dx/max,z:dy/max};
-}
-function resetJoystick(){joystickPointer=null;move={x:0,z:0};$("stick").style.transform="translate(0px,0px)"}
-$("joystick").addEventListener("pointerdown",e=>{e.preventDefault();joystickPointer=e.pointerId;$("joystick").setPointerCapture(e.pointerId);updateJoystick(e)});
-$("joystick").addEventListener("pointermove",e=>{if(e.pointerId===joystickPointer){e.preventDefault();updateJoystick(e)}});
-$("joystick").addEventListener("pointerup",e=>{if(e.pointerId===joystickPointer)resetJoystick()});
-$("joystick").addEventListener("pointercancel",resetJoystick);
-$("jump").addEventListener("pointerdown",e=>{e.preventDefault();jumpQueued=true});
-addEventListener("keydown",e=>{keys[e.key]=true;if(e.code==="Space"){e.preventDefault();jumpQueued=true}});
-addEventListener("keyup",e=>keys[e.key]=false);
-addEventListener("blur",()=>{keys={};resetJoystick()});
 
-$("start").onclick=()=>{
- if(!gameReady)return;
- gameMode="parkour";started=true;$("menu").style.display="none";
- buildLevel(currentLevel,"parkour");say("Ласкаво просимо до GAMER WORLD!");
-};
-$("createRoom").onclick=createRaceRoom;
-$("joinToggle").onclick=()=>$("joinBox").style.display=$("joinBox").style.display==="block"?"none":"block";
-$("joinRoom").onclick=()=>joinRaceRoom($("roomInput").value.trim());
-$("startRace").onclick=startRace;
-$("leaveRoom").onclick=leaveRoom;
-$("copyInvite").onclick=copyInvite;
-$("shareInvite").onclick=shareInvite;
-$("action").onclick=()=>say(gameMode==="fruit"?"Збирай кольорові фрукти, уникай фіолетових!":gameMode==="hammers"?"Ухиляйся від молотів!":"Рухайся до фінішу та збирай кристали!");
-$("resultContinue").onclick=async()=>{
- $("results").style.display="none";$("menu").style.display="flex";started=false;await leaveRoom();
-};
+    updateStats();
+    updateOtherPlayers(state.online || []);
 
-async function boot(){
- try{
-  if(!tg?.initData){$("loading").textContent="Відкрий гру через Telegram-бота.";return}
-  $("loading").textContent="Завантаження 3D-світу...";
-  init3D();
-  $("loading").textContent="Підключення до сервера...";
-  state=await api("/api/game/state");
-  currentLevel=Math.max(1,Number(state.current_level)||1);
-  buildLevel(currentLevel,"parkour");
-  updateStats();updateOtherPlayers(state.online||[]);
-  gameReady=true;
-  $("start").disabled=false;$("start").textContent="ГРАТИ";
-  $("createRoom").disabled=false;$("joinToggle").disabled=false;
-  $("loading").textContent="Світ завантажено!";
-  const startParam=tg.initDataUnsafe?.start_param||"";
-  if(startParam.startsWith("room_"))await joinRaceRoom(startParam.slice(5));
-  animate();
- }catch(e){
-  $("loading").textContent="ПОМИЛКА: "+(e.message||"Не вдалося завантажити гру");
-  $("start").disabled=true;
-  console.error("GAMER WORLD boot error:",e);
- }
+    gameReady = true;
+
+    $("start").disabled = false;
+    $("start").textContent = "ГРАТИ";
+
+    $("createRoom").disabled = false;
+    $("joinToggle").disabled = false;
+
+    $("loading").textContent =
+      "Світ завантажено! Обирай режим і грай.";
+
+    const startParam =
+      tg.initDataUnsafe?.start_param || "";
+
+    if (startParam.startsWith("room_")) {
+      await joinRaceRoom(startParam.slice(5));
+    }
+
+    animate();
+
+  } catch(e) {
+    console.error("GAMER WORLD boot error:",e);
+
+    $("loading").textContent =
+      "ПОМИЛКА ЗАВАНТАЖЕННЯ: " +
+      (e.message || "Невідома помилка") +
+      ". Перевір інтернет і перезапусти гру.";
+
+    $("start").disabled = true;
+    $("start").textContent = "ПОМИЛКА ЗАВАНТАЖЕННЯ";
+  }
 }
+
 boot();
 </script>
 </body>
